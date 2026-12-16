@@ -1,0 +1,97 @@
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 10 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+[       OK ] SimulationHarness.HomePenPositionMatchesCad (2 ms)
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (12 ms)
+[----------] 2 tests from SimulationHarness (15 ms total)
+
+[----------] 4 tests from ForwardKinematics
+[ RUN      ] ForwardKinematics.HomeConfiguration
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:114: Failure
+Value of: p.has_value()
+  Actual: false
+Expected: true
+forwardKinematics n'a pas renvoyé de solution
+
+[  FAILED  ] ForwardKinematics.HomeConfiguration (4 ms)
+[ RUN      ] ForwardKinematics.MatchesMujocoSimulation
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:125: Failure
+Value of: p.has_value()
+  Actual: false
+Expected: true
+configuration atteignable déclarée impossible
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=90° q4=20°
+
+[  FAILED  ] ForwardKinematics.MatchesMujocoSimulation (11 ms)
+[ RUN      ] ForwardKinematics.PenOffsetIsTakenIntoAccount
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:135: Failure
+Value of: p.has_value()
+  Actual: false
+Expected: true
+
+[  FAILED  ] ForwardKinematics.PenOffsetIsTakenIntoAccount (3 ms)
+[ RUN      ] ForwardKinematics.UnassemblableConfigurationReturnsNullopt
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:143: Failure
+Value of: forwardKinematics({deg(110), deg(60)}, geometry_).has_value()
+  Actual: false
+Expected: true
+
+[  FAILED  ] ForwardKinematics.UnassemblableConfigurationReturnsNullopt (4 ms)
+[----------] 4 tests from ForwardKinematics (23 ms total)
+
+[----------] 4 tests from InverseKinematics
+[ RUN      ] InverseKinematics.MatchesMujocoSimulation
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:157: Failure
+Value of: r.has_value()
+  Actual: false
+Expected: true
+point atteignable déclaré inatteignable
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:154: q1=90° q4=20°
+
+[  FAILED  ] InverseKinematics.MatchesMujocoSimulation (11 ms)
+[ RUN      ] InverseKinematics.ReachesTargetsInSimulation
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:169: Failure
+Value of: r.has_value()
+  Actual: false
+Expected: true
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:167: cible x=0.02 y=0.13
+
+[  FAILED  ] InverseKinematics.ReachesTargetsInSimulation (3 ms)
+[ RUN      ] InverseKinematics.InverseOfForwardIsIdentity
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:181: Failure
+Value of: p.has_value()
+  Actual: false
+Expected: true
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:179: q1=90° q4=20°
+
+[  FAILED  ] InverseKinematics.InverseOfForwardIsIdentity (2 ms)
+[ RUN      ] InverseKinematics.UnreachablePointReturnsNullopt
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:191: Failure
+Value of: inverseKinematics({0.07, 0.17}, geometry_).has_value()
+  Actual: false
+Expected: true
+
+[  FAILED  ] InverseKinematics.UnreachablePointReturnsNullopt (2 ms)
+[----------] 4 tests from InverseKinematics (20 ms total)
+
+[----------] Global test environment tear-down
+[==========] 10 tests from 3 test suites ran. (5604 ms total)
+[  PASSED  ] 2 tests.
+[  FAILED  ] 8 tests, listed below:
+[  FAILED  ] ForwardKinematics.HomeConfiguration
+[  FAILED  ] ForwardKinematics.MatchesMujocoSimulation
+[  FAILED  ] ForwardKinematics.PenOffsetIsTakenIntoAccount
+[  FAILED  ] ForwardKinematics.UnassemblableConfigurationReturnsNullopt
+[  FAILED  ] InverseKinematics.MatchesMujocoSimulation
+[  FAILED  ] InverseKinematics.ReachesTargetsInSimulation
+[  FAILED  ] InverseKinematics.InverseOfForwardIsIdentity
+[  FAILED  ] InverseKinematics.UnreachablePointReturnsNullopt
+
+ 8 FAILED TESTS
