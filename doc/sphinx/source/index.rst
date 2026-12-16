@@ -22,3 +22,5 @@ Petit test
    :maxdepth: 2
    :caption: Contents:
 
+   c03_gtest_reponses/index
+
