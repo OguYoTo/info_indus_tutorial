@@ -1,0 +1,251 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Réponses aux exercices : tests C++ avec Google Test &mdash; Documentation HyHa_info_indus_tutorial 6/11</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2f145f6b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=9fa13950"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=30646c52"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="prev" title="HyHa_info_indus_tutorial documentation" href="../index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            HyHa_info_indus_tutorial
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Réponses aux exercices : tests C++ avec Google Test</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#interet">Intérêt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#les-questions">Les questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#le-code-concerne">Le code concerné</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#organisation-des-reponses">Organisation des réponses</a><ul class="simple">
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">HyHa_info_indus_tutorial</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Réponses aux exercices : tests C++ avec Google Test</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/c03_gtest_reponses/index.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="reponses-aux-exercices-tests-c-avec-google-test">
+<span id="c03-gtest-reponses"></span><h1>Réponses aux exercices : tests C++ avec Google Test<a class="headerlink" href="#reponses-aux-exercices-tests-c-avec-google-test" title="Lien vers cette rubrique"></a></h1>
+<p>Ce chapitre rassemble les réponses aux six exercices de la page
+<a class="reference external" href="https://yguel.github.io/informatique_industrielle_avec_ROS2/c03_test_your_code/p03s02_write_tests_with_gtest.html">Écrire des tests C++ avec Google Test</a> du tutoriel <em>Informatique industrielle avec ROS 2</em>
+(chapitre 3, « Tester le code »).</p>
+<section id="interet">
+<h2>Intérêt<a class="headerlink" href="#interet" title="Lien vers cette rubrique"></a></h2>
+<p>Ces exercices demandent peu de code. Ils demandent surtout de <strong>mettre les tests à l’épreuve</strong>.
+Un test qui passe ne prouve rien tant qu’on n’a pas vérifié :</p>
+<ul class="simple">
+<li><p>qu’il <strong>échoue</strong> quand le code est faux, et pour la <strong>bonne raison</strong> ;</p></li>
+<li><p>qu’il reste <strong>sensible</strong> aux petites erreurs, ce qui dépend de sa tolérance ;</p></li>
+<li><p>qu’il <strong>ne dépend pas</strong> des tests lancés avant lui.</p></li>
+</ul>
+<p>Le support est la simulation MuJoCo du système 5 barres. Les modèles géométriques direct (MGD)
+et inverse (MGI) sont à écrire, et les tests sont fournis avant le code : au départ, ils
+échouent. La simulation sert d”<strong>oracle</strong>, c’est-à-dire de référence à laquelle le code est
+comparé.</p>
+<p>Chaque réponse donne les commandes lancées et les sorties obtenues, pour que l’on puisse
+refaire le raisonnement et le vérifier.</p>
+</section>
+<section id="les-questions">
+<h2>Les questions<a class="headerlink" href="#les-questions" title="Lien vers cette rubrique"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 5.0%" />
+<col style="width: 30.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>N°</p></th>
+<th class="head"><p>Exercice</p></th>
+<th class="head"><p>Ce qu’il met à l’épreuve</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Prendre la mesure de l’état initial</p></td>
+<td><p>Lire un état « rouge » : quels tests passent avant d’écrire le code, et pourquoi
+ceux-là.</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>Isoler un test</p></td>
+<td><p>Lancer un seul test avec <code class="docutils literal notranslate"><span class="pre">--gtest_filter</span></code> et choisir le premier test à faire passer.</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>Vérifier qu’un test détecte un bug</p></td>
+<td><p>Introduire volontairement un bug dans le MGD : quels tests le détectent, et lequel donne
+un diagnostic plutôt qu’un simple verdict.</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Casser une tolérance</p></td>
+<td><p>Passer <code class="docutils literal notranslate"><span class="pre">kPosTol</span></code> de 0,1 mm à 2 mm : ce qu’une tolérance trop large rend invisible.</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Ajouter un test</p></td>
+<td><p>Tester les limites articulaires du MGI : quand un nouveau test oblige à changer la
+spécification.</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Supprimer une protection</p></td>
+<td><p>Retirer <code class="docutils literal notranslate"><span class="pre">sim_-&gt;reset()</span></code> de <code class="docutils literal notranslate"><span class="pre">SetUp()</span></code> : indépendance des tests et ordre d’exécution.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="le-code-concerne">
+<h2>Le code concerné<a class="headerlink" href="#le-code-concerne" title="Lien vers cette rubrique"></a></h2>
+<p>Les fichiers ci-dessous appartiennent au dépôt du tutoriel, dans
+<code class="docutils literal notranslate"><span class="pre">mujoco/five_bars_ws/src/</span></code>. Les liens pointent vers le commit <code class="docutils literal notranslate"><span class="pre">23421c3</span></code>, celui sur
+lequel les réponses ont été établies.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 45.0%" />
+<col style="width: 15.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Fichier</p></th>
+<th class="head"><p>Rôle</p></th>
+<th class="head"><p>Exercices</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/yguel/informatique_industrielle_avec_ROS2/blob/23421c32fa2c30591ff2855b436d08403e44901e/mujoco/five_bars_ws/src/five_bars_kinematics/test/test_kinematics.cpp">five_bars_kinematics/test/test_kinematics.cpp</a></p></td>
+<td><p>Les tests Google Test : la <em>fixture</em> <code class="docutils literal notranslate"><span class="pre">MujocoFixture</span></code> (<code class="docutils literal notranslate"><span class="pre">SetUp()</span></code>, <code class="docutils literal notranslate"><span class="pre">simulate()</span></code>),
+la tolérance <code class="docutils literal notranslate"><span class="pre">kPosTol</span></code> et les suites <code class="docutils literal notranslate"><span class="pre">SimulationHarness</span></code>, <code class="docutils literal notranslate"><span class="pre">ForwardKinematics</span></code> et
+<code class="docutils literal notranslate"><span class="pre">InverseKinematics</span></code>.</p></td>
+<td><p>1 à 6</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/yguel/informatique_industrielle_avec_ROS2/blob/23421c32fa2c30591ff2855b436d08403e44901e/mujoco/five_bars_ws/src/five_bars_kinematics/src/kinematics.cpp">five_bars_kinematics/src/kinematics.cpp</a></p></td>
+<td><p>Le MGD et le MGI à écrire, livrés vides (<code class="docutils literal notranslate"><span class="pre">return</span> <span class="pre">std::nullopt;</span></code>).</p></td>
+<td><p>1, 3, 5</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/yguel/informatique_industrielle_avec_ROS2/blob/23421c32fa2c30591ff2855b436d08403e44901e/mujoco/five_bars_ws/src/five_bars_kinematics/include/five_bars_kinematics/kinematics.hpp">five_bars_kinematics/include/five_bars_kinematics/kinematics.hpp</a></p></td>
+<td><p>La spécification des fonctions (leur contrat).</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/yguel/informatique_industrielle_avec_ROS2/blob/23421c32fa2c30591ff2855b436d08403e44901e/mujoco/five_bars_ws/src/five_bars_kinematics/test/mujoco_five_bars.hpp">five_bars_kinematics/test/mujoco_five_bars.hpp</a></p></td>
+<td><p>La simulation MuJoCo sans affichage qui sert d’oracle aux tests.</p></td>
+<td><p>1, 2, 6</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/yguel/informatique_industrielle_avec_ROS2/blob/23421c32fa2c30591ff2855b436d08403e44901e/mujoco/five_bars_ws/src/five_bars_description/config/geometry.yaml">five_bars_description/config/geometry.yaml</a></p></td>
+<td><p>La géométrie du robot, la configuration <em>home</em> et les débattements des servos.</p></td>
+<td><p>2, 5</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/yguel/informatique_industrielle_avec_ROS2/blob/23421c32fa2c30591ff2855b436d08403e44901e/mujoco/five_bars_ws/src/five_bars_description/mjcf/five_bars.xml">five_bars_description/mjcf/five_bars.xml</a></p></td>
+<td><p>Le modèle MuJoCo, dont la plage de consigne des servos (<code class="docutils literal notranslate"><span class="pre">ctrlrange</span></code>).</p></td>
+<td><p>5</p></td>
+</tr>
+</tbody>
+</table>
+<p>Les exercices 3, 4 et 6 modifient le code <strong>temporairement</strong>, pour casser volontairement un
+test, et le remettent en état ensuite. L’exercice 5 l’étend durablement : un nouveau test,
+et une nouvelle variante du MGI qui prend en compte les débattements.</p>
+</section>
+<section id="organisation-des-reponses">
+<h2>Organisation des réponses<a class="headerlink" href="#organisation-des-reponses" title="Lien vers cette rubrique"></a></h2>
+<p>Chaque réponse suit le même plan :</p>
+<ol class="arabic simple">
+<li><p><strong>Énoncé</strong> : rappel de la question posée dans le tutoriel.</p></li>
+<li><p><strong>Réponse</strong> : la réponse argumentée.</p></li>
+<li><p><strong>Preuves</strong> : les commandes, les extraits de sortie et les extraits de code qui la justifient.</p></li>
+<li><p><strong>À retenir</strong> : la notion à garder.</p></li>
+</ol>
+<p>Environnement utilisé : Windows avec WSL 2 (Ubuntu 24.04), le conteneur Docker du projet et
+ROS 2 Jazzy.</p>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="../index.html" class="btn btn-neutral float-left" title="HyHa_info_indus_tutorial documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yohann Holler.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
