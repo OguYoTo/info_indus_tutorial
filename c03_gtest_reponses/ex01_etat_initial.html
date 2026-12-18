@@ -1,0 +1,340 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercice 1 — Prendre la mesure de l’état initial &mdash; Documentation HyHa_info_indus_tutorial 6/11</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2f145f6b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=9fa13950"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=30646c52"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="prev" title="Réponses aux exercices : tests C++ avec Google Test" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            HyHa_info_indus_tutorial
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Réponses aux exercices : tests C++ avec Google Test</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#interet">Intérêt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#les-questions">Les questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#le-code-concerne">Le code concerné</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#organisation-des-reponses">Organisation des réponses</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Exercice 1 — Prendre la mesure de l’état initial</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#interet-de-la-question">Intérêt de la question</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#code">Code</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">HyHa_info_indus_tutorial</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Réponses aux exercices : tests C++ avec Google Test</a></li>
+      <li class="breadcrumb-item active">Exercice 1 — Prendre la mesure de l’état initial</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/c03_gtest_reponses/ex01_etat_initial.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="exercice-1-prendre-la-mesure-de-l-etat-initial">
+<span id="c03-gtest-ex01"></span><h1>Exercice 1 — Prendre la mesure de l’état initial<a class="headerlink" href="#exercice-1-prendre-la-mesure-de-l-etat-initial" title="Lien vers cette rubrique"></a></h1>
+<p><strong>Énoncé</strong> Compilez le projet et lancez <code class="docutils literal notranslate"><span class="pre">test_kinematics_cpp</span></code>. Combien de tests passent ? Lesquels, et pourquoi ceux-là ?</p>
+<p><strong>Réponse</strong> 2 tests passent sur 10.Ce sont les deux tests de la suite <code class="docutils literal notranslate"><span class="pre">SimulationHarness</span></code>, le banc
+d’essai :</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Test</p></th>
+<th class="head"><p>Ce qu’il vérifie</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HomePenPositionMatchesCad</span></code></p></td>
+<td><p>En position <em>home</em>, la pointe du stylo simulée est en (73,45 mm ; 202,20 mm), à 1 mm
+près : le modèle MuJoCo est cohérent avec la CAO.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SimulationTracksCommands</span></code></p></td>
+<td><p>Avec la consigne q1 = 120°, q4 = 50°, les servos simulés atteignent les angles demandés
+à 10<sup>-4</sup> rad près.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Ce sont les seuls tests qui <strong>n’appellent pas le code à écrire</strong>. Ils interrogent uniquement
+la simulation (<code class="docutils literal notranslate"><span class="pre">sim_-&gt;penPosition()</span></code>, <code class="docutils literal notranslate"><span class="pre">simulate()</span></code>), qui est fournie et complète.</p>
+<p>Leur rôle est de vérifier <strong>l’oracle</strong>, c’est-à-dire la référence à laquelle les modèles
+géométriques seront comparés. Puisqu’ils passent, un échec ultérieur des tests de cinématique
+viendra du code à écrire, et non du banc d’essai.</p>
+<p>Les 4 tests <code class="docutils literal notranslate"><span class="pre">ForwardKinematics.*</span></code> et les 4 tests <code class="docutils literal notranslate"><span class="pre">InverseKinematics.*</span></code> testent les fonctions du modèle géométrique direct et inverse, pas encore implémentés.
+Même les deux tests de cas impossible (<code class="docutils literal notranslate"><span class="pre">UnassemblableConfigurationReturnsNullopt</span></code> et
+<code class="docutils literal notranslate"><span class="pre">UnreachablePointReturnsNullopt</span></code>) échouent : ils vérifient d’abord un cas valide, qu’une
+fonction qui renvoie toujours <code class="docutils literal notranslate"><span class="pre">nullopt</span></code> ne peut pas satisfaire.</p>
+<section id="interet-de-la-question">
+<h2>Intérêt de la question<a class="headerlink" href="#interet-de-la-question" title="Lien vers cette rubrique"></a></h2>
+<p>Vérifier que le banc d’essai fonctionne, et que la simulation est conforme à la CAO. Les 8 échecs forment
+exactement la liste du travail à faire.</p>
+<section id="preuves">
+<h3>Preuves<a class="headerlink" href="#preuves" title="Lien vers cette rubrique"></a></h3>
+<p>Dans le conteneur Docker, on lance le lot de test lié à kinematics:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./build/five_bars_kinematics/test_kinematics_cpp
+</pre></div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">Sortie complète de <code class="docutils literal notranslate"><span class="pre">test_kinematics_cpp</span></code>, code dans son état livré</span><a class="headerlink" href="#id1" title="Lien vers ce code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 10 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+[       OK ] SimulationHarness.HomePenPositionMatchesCad (2 ms)
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (12 ms)
+[----------] 2 tests from SimulationHarness (15 ms total)
+
+[----------] 4 tests from ForwardKinematics
+[ RUN      ] ForwardKinematics.HomeConfiguration
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:114: Failure
+Value of: p.has_value()
+  Actual: false
+Expected: true
+forwardKinematics n'a pas renvoyé de solution
+
+[  FAILED  ] ForwardKinematics.HomeConfiguration (4 ms)
+[ RUN      ] ForwardKinematics.MatchesMujocoSimulation
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:125: Failure
+Value of: p.has_value()
+  Actual: false
+Expected: true
+configuration atteignable déclarée impossible
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=90° q4=20°
+
+[  FAILED  ] ForwardKinematics.MatchesMujocoSimulation (11 ms)
+[ RUN      ] ForwardKinematics.PenOffsetIsTakenIntoAccount
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:135: Failure
+Value of: p.has_value()
+  Actual: false
+Expected: true
+
+[  FAILED  ] ForwardKinematics.PenOffsetIsTakenIntoAccount (3 ms)
+[ RUN      ] ForwardKinematics.UnassemblableConfigurationReturnsNullopt
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:143: Failure
+Value of: forwardKinematics({deg(110), deg(60)}, geometry_).has_value()
+  Actual: false
+Expected: true
+
+[  FAILED  ] ForwardKinematics.UnassemblableConfigurationReturnsNullopt (4 ms)
+[----------] 4 tests from ForwardKinematics (23 ms total)
+
+[----------] 4 tests from InverseKinematics
+[ RUN      ] InverseKinematics.MatchesMujocoSimulation
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:157: Failure
+Value of: r.has_value()
+  Actual: false
+Expected: true
+point atteignable déclaré inatteignable
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:154: q1=90° q4=20°
+
+[  FAILED  ] InverseKinematics.MatchesMujocoSimulation (11 ms)
+[ RUN      ] InverseKinematics.ReachesTargetsInSimulation
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:169: Failure
+Value of: r.has_value()
+  Actual: false
+Expected: true
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:167: cible x=0.02 y=0.13
+
+[  FAILED  ] InverseKinematics.ReachesTargetsInSimulation (3 ms)
+[ RUN      ] InverseKinematics.InverseOfForwardIsIdentity
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:181: Failure
+Value of: p.has_value()
+  Actual: false
+Expected: true
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:179: q1=90° q4=20°
+
+[  FAILED  ] InverseKinematics.InverseOfForwardIsIdentity (2 ms)
+[ RUN      ] InverseKinematics.UnreachablePointReturnsNullopt
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:191: Failure
+Value of: inverseKinematics({0.07, 0.17}, geometry_).has_value()
+  Actual: false
+Expected: true
+
+[  FAILED  ] InverseKinematics.UnreachablePointReturnsNullopt (2 ms)
+[----------] 4 tests from InverseKinematics (20 ms total)
+
+[----------] Global test environment tear-down
+[==========] 10 tests from 3 test suites ran. (5604 ms total)
+[  PASSED  ] 2 tests.
+[  FAILED  ] 8 tests, listed below:
+[  FAILED  ] ForwardKinematics.HomeConfiguration
+[  FAILED  ] ForwardKinematics.MatchesMujocoSimulation
+[  FAILED  ] ForwardKinematics.PenOffsetIsTakenIntoAccount
+[  FAILED  ] ForwardKinematics.UnassemblableConfigurationReturnsNullopt
+[  FAILED  ] InverseKinematics.MatchesMujocoSimulation
+[  FAILED  ] InverseKinematics.ReachesTargetsInSimulation
+[  FAILED  ] InverseKinematics.InverseOfForwardIsIdentity
+[  FAILED  ] InverseKinematics.UnreachablePointReturnsNullopt
+
+ 8 FAILED TESTS
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="code">
+<h2>Code<a class="headerlink" href="#code" title="Lien vers cette rubrique"></a></h2>
+<p>Les deux tests du banc d’essai n’utilisent que la simulation
+(<a class="reference external" href="https://github.com/yguel/informatique_industrielle_avec_ROS2/blob/23421c32fa2c30591ff2855b436d08403e44901e/mujoco/five_bars_ws/src/five_bars_kinematics/test/test_kinematics.cpp#L91-L104">test_kinematics.cpp, lignes 91 à 104</a>) :</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">test/test_kinematics.cpp</span><a class="headerlink" href="#id2" title="Lien vers ce code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">TEST_F</span><span class="p">(</span><span class="n">SimulationHarness</span><span class="p">,</span><span class="w"> </span><span class="n">HomePenPositionMatchesCad</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">pen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sim_</span><span class="o">-&gt;</span><span class="n">penPosition</span><span class="p">();</span>
+<span class="w">  </span><span class="n">EXPECT_NEAR</span><span class="p">(</span><span class="n">pen</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="mf">0.07345</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-3</span><span class="p">);</span>
+<span class="w">  </span><span class="n">EXPECT_NEAR</span><span class="p">(</span><span class="n">pen</span><span class="p">.</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="mf">0.20220</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-3</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="n">TEST_F</span><span class="p">(</span><span class="n">SimulationHarness</span><span class="p">,</span><span class="w"> </span><span class="n">SimulationTracksCommands</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="p">[</span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="n">pen</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">simulate</span><span class="p">(</span><span class="n">deg</span><span class="p">(</span><span class="mi">120</span><span class="p">),</span><span class="w"> </span><span class="n">deg</span><span class="p">(</span><span class="mi">50</span><span class="p">));</span>
+<span class="w">  </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">pen</span><span class="p">;</span>
+<span class="w">  </span><span class="n">EXPECT_NEAR</span><span class="p">(</span><span class="n">q</span><span class="p">.</span><span class="n">q1</span><span class="p">,</span><span class="w"> </span><span class="n">deg</span><span class="p">(</span><span class="mi">120</span><span class="p">),</span><span class="w"> </span><span class="mf">1e-4</span><span class="p">);</span>
+<span class="w">  </span><span class="n">EXPECT_NEAR</span><span class="p">(</span><span class="n">q</span><span class="p">.</span><span class="n">q4</span><span class="p">,</span><span class="w"> </span><span class="n">deg</span><span class="p">(</span><span class="mi">50</span><span class="p">),</span><span class="w"> </span><span class="mf">1e-4</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>Le code à écrire, dans son état livré (<a class="reference external" href="https://github.com/yguel/informatique_industrielle_avec_ROS2/blob/23421c32fa2c30591ff2855b436d08403e44901e/mujoco/five_bars_ws/src/five_bars_kinematics/src/kinematics.cpp#L9-L19">kinematics.cpp, lignes 9 à 19</a>) :</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">src/kinematics.cpp</span><a class="headerlink" href="#id3" title="Lien vers ce code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">PenPosition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">forwardKinematics</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">JointAngles</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="cm">/*q*/</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Geometry</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="cm">/*geometry*/</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">nullopt</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">JointAngles</span><span class="o">&gt;</span><span class="w"> </span><span class="n">inverseKinematics</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">PenPosition</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="cm">/*p*/</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Geometry</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="cm">/*geometry*/</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">nullopt</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>Un test de « cas impossible » commence par un cas possible
+(<a class="reference external" href="https://github.com/yguel/informatique_industrielle_avec_ROS2/blob/23421c32fa2c30591ff2855b436d08403e44901e/mujoco/five_bars_ws/src/five_bars_kinematics/test/test_kinematics.cpp#L141-L146">test_kinematics.cpp, lignes 141 à 146</a>) :</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">test/test_kinematics.cpp</span><a class="headerlink" href="#id4" title="Lien vers ce code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">TEST_F</span><span class="p">(</span><span class="n">ForwardKinematics</span><span class="p">,</span><span class="w"> </span><span class="n">UnassemblableConfigurationReturnsNullopt</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">EXPECT_TRUE</span><span class="p">(</span><span class="n">forwardKinematics</span><span class="p">({</span><span class="n">deg</span><span class="p">(</span><span class="mi">110</span><span class="p">),</span><span class="w"> </span><span class="n">deg</span><span class="p">(</span><span class="mi">60</span><span class="p">)},</span><span class="w"> </span><span class="n">geometry_</span><span class="p">).</span><span class="n">has_value</span><span class="p">());</span>
+<span class="w">  </span><span class="c1">// Bras croisés : |A2A4| &lt; |l2 - l3|, la chaîne ne peut pas se fermer.</span>
+<span class="w">  </span><span class="n">EXPECT_FALSE</span><span class="p">(</span><span class="n">forwardKinematics</span><span class="p">({</span><span class="n">deg</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span><span class="w"> </span><span class="n">deg</span><span class="p">(</span><span class="mi">150</span><span class="p">)},</span><span class="w"> </span><span class="n">geometry_</span><span class="p">).</span><span class="n">has_value</span><span class="p">());</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<section id="a-retenir">
+<h3>À retenir<a class="headerlink" href="#a-retenir" title="Lien vers cette rubrique"></a></h3>
+<ul class="simple">
+<li><p>En développement piloté par les tests, l’état initial <strong>doit</strong> échouer. Un échec « sain »
+dit seulement que le code n’existe pas encore : ici, tous les messages portent sur
+<code class="docutils literal notranslate"><span class="pre">has_value()</span></code>.</p></li>
+<li><p>Avant de juger un code avec un oracle, on <strong>teste l’oracle</strong> : c’est le rôle des tests
+<code class="docutils literal notranslate"><span class="pre">SimulationHarness</span></code>.</p></li>
+<li><p>Un test de cas d’erreur bien écrit vérifie aussi un cas valide, sinon une fonction vide le
+ferait passer.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="index.html" class="btn btn-neutral float-left" title="Réponses aux exercices : tests C++ avec Google Test" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yohann Holler.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
