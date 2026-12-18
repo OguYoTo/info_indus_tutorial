@@ -1,0 +1,234 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercice 2 — Isoler un test &mdash; Documentation HyHa_info_indus_tutorial 6/11</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2f145f6b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=9fa13950"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=30646c52"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="prev" title="Exercice 1 — Prendre la mesure de l’état initial" href="ex01_etat_initial.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            HyHa_info_indus_tutorial
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Réponses aux exercices : tests C++ avec Google Test</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#interet">Intérêt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#les-questions">Les questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#le-code-concerne">Le code concerné</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#organisation-des-reponses">Organisation des réponses</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ex01_etat_initial.html">Exercice 1 — Prendre la mesure de l’état initial</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Exercice 2 — Isoler un test</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#interet-de-la-question">Intérêt de la question</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#code">Code</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">HyHa_info_indus_tutorial</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Réponses aux exercices : tests C++ avec Google Test</a></li>
+      <li class="breadcrumb-item active">Exercice 2 — Isoler un test</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/c03_gtest_reponses/ex02_isoler_un_test.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="exercice-2-isoler-un-test">
+<span id="c03-gtest-ex02"></span><h1>Exercice 2 — Isoler un test<a class="headerlink" href="#exercice-2-isoler-un-test" title="Lien vers cette rubrique"></a></h1>
+<dl class="simple">
+<dt><strong>Énoncé</strong></dt><dd><p>Avec <code class="docutils literal notranslate"><span class="pre">--gtest_filter</span></code>, n’exécutez que <code class="docutils literal notranslate"><span class="pre">ForwardKinematics.HomeConfiguration</span></code>. C’est le
+test par lequel commencer l’implémentation : expliquez pourquoi.</p>
+</dd>
+<dt><strong>Réponse</strong></dt><dd><p>On exécute dans le conteneur :</p>
+</dd>
+</dl>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./build/five_bars_kinematics/test_kinematics_cpp<span class="w"> </span>--gtest_filter<span class="o">=</span><span class="s1">'ForwardKinematics.HomeConfiguration'</span>
+</pre></div>
+</div>
+<p>Un seul test est exécuté. Il échoue sur <code class="docutils literal notranslate"><span class="pre">forwardKinematics</span> <span class="pre">n'a</span> <span class="pre">pas</span> <span class="pre">renvoyé</span> <span class="pre">de</span> <span class="pre">solution</span></code> :
+c’est l’échec attendu, la fonction n’est pas encore écrite.</p>
+<p>Le test prend la configuration de départ de la simulation (<em>home</em>), calcule la position du
+stylo avec <code class="docutils literal notranslate"><span class="pre">forwardKinematics</span></code> à partir des angles mesurés, et exige qu’elle soit à 0,1 mm
+(<code class="docutils literal notranslate"><span class="pre">kPosTol</span></code>) de la position simulée. La simulation MuJoCo sert de <strong>vérité terrain</strong>.</p>
+<p>C’est le test par lequel commencer, parce qu”<strong>il porte sur un seul cas, vérifiable à la main</strong>. S’il échoue, il n’y a qu’une configuration à examiner, contre 16 pour <code class="docutils literal notranslate"><span class="pre">MatchesMujocoSimulation</span></code>. D’autant plus qu’il ne dépend que du modèle direct. Il n’appelle pas le MGI et ne fait bouger aucun élément de l’oracle.</p>
+<section id="interet-de-la-question">
+<h2>Intérêt de la question<a class="headerlink" href="#interet-de-la-question" title="Lien vers cette rubrique"></a></h2>
+<p>Appliquer le cycle du développement piloté par les tests : faire passer <strong>un</strong> test simple,
+puis élargir aux balayages et aux cas d’erreur. <code class="docutils literal notranslate"><span class="pre">--gtest_filter</span></code> est l’outil qui permet de
+travailler un test à la fois.</p>
+<section id="preuves">
+<h3>Preuves<a class="headerlink" href="#preuves" title="Lien vers cette rubrique"></a></h3>
+<p>Dans le conteneur Docker, sur le code dans son état livré :</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">Sortie complète de <code class="docutils literal notranslate"><span class="pre">test_kinematics_cpp</span> <span class="pre">--gtest_filter='ForwardKinematics.HomeConfiguration'</span></code></span><a class="headerlink" href="#id1" title="Lien vers ce code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>root@docker-desktop:/ws# ./build/five_bars_kinematics/test_kinematics_cpp --gtest_filter='ForwardKinematics.HomeConfiguration'
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+Note: Google Test filter = ForwardKinematics.HomeConfiguration
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from ForwardKinematics
+[ RUN      ] ForwardKinematics.HomeConfiguration
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:114: Failure
+Value of: p.has_value()
+  Actual: false
+Expected: true
+forwardKinematics n'a pas renvoyé de solution
+
+[  FAILED  ] ForwardKinematics.HomeConfiguration (3 ms)
+[----------] 1 test from ForwardKinematics (3 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (964 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] ForwardKinematics.HomeConfiguration
+
+ 1 FAILED TEST
+</pre></div>
+</div>
+</div>
+<p>Les 964 ms du total viennent surtout du chargement du modèle MuJoCo, fait une fois par suite de
+tests (<code class="docutils literal notranslate"><span class="pre">SetUpTestSuite</span></code>) ; le test lui-même prend 3 ms.</p>
+</section>
+</section>
+<section id="code">
+<h2>Code<a class="headerlink" href="#code" title="Lien vers cette rubrique"></a></h2>
+<p>Le test (<a class="reference external" href="https://github.com/yguel/informatique_industrielle_avec_ROS2/blob/23421c32fa2c30591ff2855b436d08403e44901e/mujoco/five_bars_ws/src/five_bars_kinematics/test/test_kinematics.cpp#L109-L117">test_kinematics.cpp, lignes 109 à 117</a>) :</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">test/test_kinematics.cpp</span><a class="headerlink" href="#id2" title="Lien vers ce code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">TEST_F</span><span class="p">(</span><span class="n">ForwardKinematics</span><span class="p">,</span><span class="w"> </span><span class="n">HomeConfiguration</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sim_</span><span class="o">-&gt;</span><span class="n">measuredAngles</span><span class="p">();</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">pen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sim_</span><span class="o">-&gt;</span><span class="n">penPosition</span><span class="p">();</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">forwardKinematics</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="n">geometry_</span><span class="p">);</span>
+<span class="w">  </span><span class="n">ASSERT_TRUE</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">has_value</span><span class="p">())</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"forwardKinematics n'a pas renvoyé de solution"</span><span class="p">;</span>
+<span class="w">  </span><span class="n">EXPECT_NEAR</span><span class="p">(</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">pen</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">kPosTol</span><span class="p">);</span>
+<span class="w">  </span><span class="n">EXPECT_NEAR</span><span class="p">(</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">pen</span><span class="p">.</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">kPosTol</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>La tolérance (<a class="reference external" href="https://github.com/yguel/informatique_industrielle_avec_ROS2/blob/23421c32fa2c30591ff2855b436d08403e44901e/mujoco/five_bars_ws/src/five_bars_kinematics/test/test_kinematics.cpp#L29">test_kinematics.cpp, ligne 29</a>) :</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">test/test_kinematics.cpp</span><a class="headerlink" href="#id3" title="Lien vers ce code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">constexpr</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">kPosTol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e-4</span><span class="p">;</span><span class="w">     </span><span class="c1">// 0.1 mm entre modèle et simulation</span>
+</pre></div>
+</div>
+</div>
+<p>La configuration <em>home</em> (<a class="reference external" href="https://github.com/yguel/informatique_industrielle_avec_ROS2/blob/23421c32fa2c30591ff2855b436d08403e44901e/mujoco/five_bars_ws/src/five_bars_description/config/geometry.yaml#L26-L32">geometry.yaml, lignes 26 à 32</a>) :</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">five_bars_description/config/geometry.yaml</span><a class="headerlink" href="#id4" title="Lien vers ce code"></a></div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># Configuration de l'assemblage CAO (état initial "home" de la simulation).</span>
+<span class="c1"># q1, q4 : angles ABSOLUS des bras par rapport à x0 (convention du schéma).</span>
+<span class="c1"># joint_A2, joint_A4 : angles RELATIFS des pivots passifs (avant-bras / bras),</span>
+<span class="c1"># approximatifs : la simulation referme exactement la chaîne au démarrage.</span>
+<span class="nt">reference_configuration</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">q1</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.5707963</span><span class="w">         </span><span class="c1"># 90.00°</span>
+<span class="w">  </span><span class="nt">q4</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.1504938</span><span class="w">         </span><span class="c1"># 65.92°</span>
+</pre></div>
+</div>
+</div>
+<section id="a-retenir">
+<h3>À retenir<a class="headerlink" href="#a-retenir" title="Lien vers cette rubrique"></a></h3>
+<ul class="simple">
+<li><p>Vérifier qu’un test échoue <strong>pour la bonne raison</strong> : lire le message, pas seulement le
+<code class="docutils literal notranslate"><span class="pre">FAILED</span></code>.</p></li>
+<li><p>Commencer par le cas le plus simple, unique et calculable à la main, avant les balayages.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--gtest_filter</span></code> est l’outil quotidien du développement piloté par les tests : un test à
+la fois, puis toute la suite.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="ex01_etat_initial.html" class="btn btn-neutral float-left" title="Exercice 1 — Prendre la mesure de l’état initial" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yohann Holler.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
