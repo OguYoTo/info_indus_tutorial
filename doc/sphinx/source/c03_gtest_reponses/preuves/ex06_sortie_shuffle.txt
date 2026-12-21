@@ -1,0 +1,234 @@
+root@docker-desktop:/ws# ./build/five_bars_kinematics/test_kinematics_cpp --gtest_filter='SimulationHarness.*' --gtest_shuffle --gtest_repeat=10
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+
+Repeating all tests (iteration 1) . . .
+
+Note: Google Test filter = SimulationHarness.*
+Note: Randomizing tests' orders with a seed of 54000 .
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+[       OK ] SimulationHarness.HomePenPositionMatchesCad (0 ms)
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (9 ms)
+[----------] 2 tests from SimulationHarness (9 ms total)
+
+[==========] 2 tests from 1 test suite ran. (767 ms total)
+[  PASSED  ] 2 tests.
+
+Repeating all tests (iteration 2) . . .
+
+Note: Google Test filter = SimulationHarness.*
+Note: Randomizing tests' orders with a seed of 54001 .
+[==========] Running 2 tests from 1 test suite.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (8 ms)
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:95: Failure
+The difference between pen.x and 0.07345 is 0.014066840433503119, which exceeds 1e-3, where
+pen.x evaluates to 0.059383159566496882,
+0.07345 evaluates to 0.073450000000000001, and
+1e-3 evaluates to 0.001.
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:96: Failure
+The difference between pen.y and 0.20220 is 0.030717245613844035, which exceeds 1e-3, where
+pen.y evaluates to 0.17148275438615596,
+0.20220 evaluates to 0.20219999999999999, and
+1e-3 evaluates to 0.001.
+
+[  FAILED  ] SimulationHarness.HomePenPositionMatchesCad (0 ms)
+[----------] 2 tests from SimulationHarness (8 ms total)
+
+[==========] 2 tests from 1 test suite ran. (359 ms total)
+[  PASSED  ] 1 test.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] SimulationHarness.HomePenPositionMatchesCad
+
+ 1 FAILED TEST
+
+Repeating all tests (iteration 3) . . .
+
+Note: Google Test filter = SimulationHarness.*
+Note: Randomizing tests' orders with a seed of 54002 .
+[==========] Running 2 tests from 1 test suite.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+[       OK ] SimulationHarness.HomePenPositionMatchesCad (0 ms)
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (8 ms)
+[----------] 2 tests from SimulationHarness (9 ms total)
+
+[==========] 2 tests from 1 test suite ran. (243 ms total)
+[  PASSED  ] 2 tests.
+
+Repeating all tests (iteration 4) . . .
+
+Note: Google Test filter = SimulationHarness.*
+Note: Randomizing tests' orders with a seed of 54003 .
+[==========] Running 2 tests from 1 test suite.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (10 ms)
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:95: Failure
+The difference between pen.x and 0.07345 is 0.014066840433503119, which exceeds 1e-3, where
+pen.x evaluates to 0.059383159566496882,
+0.07345 evaluates to 0.073450000000000001, and
+1e-3 evaluates to 0.001.
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:96: Failure
+The difference between pen.y and 0.20220 is 0.030717245613844035, which exceeds 1e-3, where
+pen.y evaluates to 0.17148275438615596,
+0.20220 evaluates to 0.20219999999999999, and
+1e-3 evaluates to 0.001.
+
+[  FAILED  ] SimulationHarness.HomePenPositionMatchesCad (0 ms)
+[----------] 2 tests from SimulationHarness (11 ms total)
+
+[==========] 2 tests from 1 test suite ran. (173 ms total)
+[  PASSED  ] 1 test.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] SimulationHarness.HomePenPositionMatchesCad
+
+ 1 FAILED TEST
+
+Repeating all tests (iteration 5) . . .
+
+Note: Google Test filter = SimulationHarness.*
+Note: Randomizing tests' orders with a seed of 54004 .
+[==========] Running 2 tests from 1 test suite.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+[       OK ] SimulationHarness.HomePenPositionMatchesCad (0 ms)
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (9 ms)
+[----------] 2 tests from SimulationHarness (9 ms total)
+
+[==========] 2 tests from 1 test suite ran. (147 ms total)
+[  PASSED  ] 2 tests.
+
+Repeating all tests (iteration 6) . . .
+
+Note: Google Test filter = SimulationHarness.*
+Note: Randomizing tests' orders with a seed of 54005 .
+[==========] Running 2 tests from 1 test suite.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (10 ms)
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:95: Failure
+The difference between pen.x and 0.07345 is 0.014066840433503119, which exceeds 1e-3, where
+pen.x evaluates to 0.059383159566496882,
+0.07345 evaluates to 0.073450000000000001, and
+1e-3 evaluates to 0.001.
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:96: Failure
+The difference between pen.y and 0.20220 is 0.030717245613844035, which exceeds 1e-3, where
+pen.y evaluates to 0.17148275438615596,
+0.20220 evaluates to 0.20219999999999999, and
+1e-3 evaluates to 0.001.
+
+[  FAILED  ] SimulationHarness.HomePenPositionMatchesCad (0 ms)
+[----------] 2 tests from SimulationHarness (10 ms total)
+
+[==========] 2 tests from 1 test suite ran. (154 ms total)
+[  PASSED  ] 1 test.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] SimulationHarness.HomePenPositionMatchesCad
+
+ 1 FAILED TEST
+
+Repeating all tests (iteration 7) . . .
+
+Note: Google Test filter = SimulationHarness.*
+Note: Randomizing tests' orders with a seed of 54006 .
+[==========] Running 2 tests from 1 test suite.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+[       OK ] SimulationHarness.HomePenPositionMatchesCad (0 ms)
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (8 ms)
+[----------] 2 tests from SimulationHarness (8 ms total)
+
+[==========] 2 tests from 1 test suite ran. (144 ms total)
+[  PASSED  ] 2 tests.
+
+Repeating all tests (iteration 8) . . .
+
+Note: Google Test filter = SimulationHarness.*
+Note: Randomizing tests' orders with a seed of 54007 .
+[==========] Running 2 tests from 1 test suite.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (10 ms)
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:95: Failure
+The difference between pen.x and 0.07345 is 0.014066840433503119, which exceeds 1e-3, where
+pen.x evaluates to 0.059383159566496882,
+0.07345 evaluates to 0.073450000000000001, and
+1e-3 evaluates to 0.001.
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:96: Failure
+The difference between pen.y and 0.20220 is 0.030717245613844035, which exceeds 1e-3, where
+pen.y evaluates to 0.17148275438615596,
+0.20220 evaluates to 0.20219999999999999, and
+1e-3 evaluates to 0.001.
+
+[  FAILED  ] SimulationHarness.HomePenPositionMatchesCad (0 ms)
+[----------] 2 tests from SimulationHarness (11 ms total)
+
+[==========] 2 tests from 1 test suite ran. (140 ms total)
+[  PASSED  ] 1 test.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] SimulationHarness.HomePenPositionMatchesCad
+
+ 1 FAILED TEST
+
+Repeating all tests (iteration 9) . . .
+
+Note: Google Test filter = SimulationHarness.*
+Note: Randomizing tests' orders with a seed of 54008 .
+[==========] Running 2 tests from 1 test suite.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+[       OK ] SimulationHarness.HomePenPositionMatchesCad (0 ms)
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (9 ms)
+[----------] 2 tests from SimulationHarness (10 ms total)
+
+[==========] 2 tests from 1 test suite ran. (138 ms total)
+[  PASSED  ] 2 tests.
+
+Repeating all tests (iteration 10) . . .
+
+Note: Google Test filter = SimulationHarness.*
+Note: Randomizing tests' orders with a seed of 54009 .
+[==========] Running 2 tests from 1 test suite.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (9 ms)
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:95: Failure
+The difference between pen.x and 0.07345 is 0.014066840433503119, which exceeds 1e-3, where
+pen.x evaluates to 0.059383159566496882,
+0.07345 evaluates to 0.073450000000000001, and
+1e-3 evaluates to 0.001.
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:96: Failure
+The difference between pen.y and 0.20220 is 0.030717245613844035, which exceeds 1e-3, where
+pen.y evaluates to 0.17148275438615596,
+0.20220 evaluates to 0.20219999999999999, and
+1e-3 evaluates to 0.001.
+
+[  FAILED  ] SimulationHarness.HomePenPositionMatchesCad (0 ms)
+[----------] 2 tests from SimulationHarness (9 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (131 ms total)
+[  PASSED  ] 1 test.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] SimulationHarness.HomePenPositionMatchesCad
+
+ 1 FAILED TEST
