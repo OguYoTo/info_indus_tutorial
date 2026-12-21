@@ -1,0 +1,304 @@
+root@docker-desktop:/ws# colcon build --packages-select five_bars_kinematics --symlink-install && source install/setup.bash
+Starting >>> five_bars_kinematics
+Finished <<< five_bars_kinematics [3.94s]
+
+Summary: 1 package finished [4.21s]
+root@docker-desktop:/ws# ./build/five_bars_kinematics/test_kinematics_cpp --gtest_filter='ForwardKinematics.*'
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+Note: Google Test filter = ForwardKinematics.*
+[==========] Running 4 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 4 tests from ForwardKinematics
+[ RUN      ] ForwardKinematics.HomeConfiguration
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:115: Failure
+The difference between p->x and pen.x is 0.026381683914824094, which exceeds kPosTol, where
+p->x evaluates to 0.099826288561126283,
+pen.x evaluates to 0.073444604646302189, and
+kPosTol evaluates to 0.0001.
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:116: Failure
+The difference between p->y and pen.y is 0.0010033712176293341, which exceeds kPosTol, where
+p->y evaluates to 0.20117638933642057,
+pen.y evaluates to 0.2021797605540499, and
+kPosTol evaluates to 0.0001.
+
+[  FAILED  ] ForwardKinematics.HomeConfiguration (3 ms)
+[ RUN      ] ForwardKinematics.MatchesMujocoSimulation
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p->x and pen.x is 0.024020288279666027, which exceeds kPosTol, where
+p->x evaluates to 0.13839263209685471,
+pen.x evaluates to 0.11437234381718868, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=90° q4=20°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p->y and pen.y is 0.010955626452252759, which exceeds kPosTol, where
+p->y evaluates to 0.15413824506451984,
+pen.y evaluates to 0.1650938715167726, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=90° q4=20°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p->x and pen.x is 0.025562033004820767, which exceeds kPosTol, where
+p->x evaluates to 0.12335385687675235,
+pen.x evaluates to 0.097791823871931582, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=90° q4=40°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p->y and pen.y is 0.0066017019517779496, which exceeds kPosTol, where
+p->y evaluates to 0.17712273674895573,
+pen.y evaluates to 0.18372443870073368, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=90° q4=40°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p->x and pen.x is 0.026307805367207684, which exceeds kPosTol, where
+p->x evaluates to 0.10528402230025115,
+pen.x evaluates to 0.078976216933043464, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=90° q4=60°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p->y and pen.y is 0.0022134535823013224, which exceeds kPosTol, where
+p->y evaluates to 0.19646576599274784,
+pen.y evaluates to 0.19867921957504917, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=90° q4=60°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p->x and pen.x is 0.02635663732080136, which exceeds kPosTol, where
+p->x evaluates to 0.087772939388135199,
+pen.x evaluates to 0.061416302067333839, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=90° q4=80°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p->y and pen.y is 0.0015256700625787545, which exceeds kPosTol, where
+p->y evaluates to 0.21017262043597712,
+pen.y evaluates to 0.20864695037339837, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=90° q4=80°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p->x and pen.x is 0.023105619209648598, which exceeds kPosTol, where
+p->x evaluates to 0.11632766045122117,
+pen.x evaluates to 0.093222041241572573, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=110° q4=20°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p->y and pen.y is 0.012772249642812095, which exceeds kPosTol, where
+p->y evaluates to 0.13843987943487751,
+pen.y evaluates to 0.15121212907768961, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=110° q4=20°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p->x and pen.x is 0.024982522639061908, which exceeds kPosTol, where
+p->x evaluates to 0.10305628167024976,
+pen.x evaluates to 0.07807375903118785, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=110° q4=40°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p->y and pen.y is 0.0085366013488107351, which exceeds kPosTol, where
+p->y evaluates to 0.16258349366943198,
+pen.y evaluates to 0.17112009501824271, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=110° q4=40°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p->x and pen.x is 0.026075043204167939, which exceeds kPosTol, where
+p->x evaluates to 0.086169479193319437,
+pen.x evaluates to 0.060094435989151498, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=110° q4=60°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p->y and pen.y is 0.0041342619535261194, which exceeds kPosTol, where
+p->y evaluates to 0.18361752073437365,
+pen.y evaluates to 0.18775178268789977, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=110° q4=60°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p->x and pen.x is 0.026399780554258859, which exceeds kPosTol, where
+p->x evaluates to 0.068858024921523722,
+pen.x evaluates to 0.042458244367264864, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=110° q4=80°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p->y and pen.y is 0.00022712702754745795, which exceeds kPosTol, where
+p->y evaluates to 0.19923499846373299,
+pen.y evaluates to 0.19946212549128045, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=110° q4=80°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p->x and pen.x is 0.022360106347661377, which exceeds kPosTol, where
+p->x evaluates to 0.095560060318163567,
+pen.x evaluates to 0.073199953970502191, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=130° q4=20°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p->y and pen.y is 0.014036582351932614, which exceeds kPosTol, where
+p->y evaluates to 0.11646486930691335,
+pen.y evaluates to 0.13050145165884597, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=130° q4=20°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p->x and pen.x is 0.024520760137754227, which exceeds kPosTol, where
+p->x evaluates to 0.083232589728121892,
+pen.x evaluates to 0.058711829590367665, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=130° q4=40°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p->y and pen.y is 0.0097842895637793303, which exceeds kPosTol, where
+p->y evaluates to 0.14201068714090292,
+pen.y evaluates to 0.15179497670468226, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=130° q4=40°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p->x and pen.x is 0.025878913936783265, which exceeds kPosTol, where
+p->x evaluates to 0.066552200260759045,
+pen.x evaluates to 0.04067328632397578, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=130° q4=60°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p->y and pen.y is 0.0052231995417036936, which exceeds kPosTol, where
+p->y evaluates to 0.16487337180596123,
+pen.y evaluates to 0.17009657134766493, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=130° q4=60°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p->x and pen.x is 0.026381363792054448, which exceeds kPosTol, where
+p->x evaluates to 0.048441748810794626,
+pen.x evaluates to 0.022060385018740178, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=130° q4=80°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p->y and pen.y is 0.0010117531670098823, which exceeds kPosTol, where
+p->y evaluates to 0.1824282218294534,
+pen.y evaluates to 0.18343997499646328, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=130° q4=80°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p->x and pen.x is 0.02187351486483835, which exceeds kPosTol, where
+p->x evaluates to 0.079480072862315107,
+pen.x evaluates to 0.057606557997476757, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=150° q4=20°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p->y and pen.y is 0.014783414607496922, which exceeds kPosTol, where
+p->y evaluates to 0.090188007191680061,
+pen.y evaluates to 0.10497142179917698, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=150° q4=20°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p->x and pen.x is 0.024262980314423213, which exceeds kPosTol, where
+p->x evaluates to 0.067390599111534361,
+pen.x evaluates to 0.043127618797111147, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=150° q4=40°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p->y and pen.y is 0.01040710268346412, which exceeds kPosTol, where
+p->y evaluates to 0.11726313364916291,
+pen.y evaluates to 0.12767023633262703, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=150° q4=40°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p->x and pen.x is 0.02580163946243251, which exceeds kPosTol, where
+p->x evaluates to 0.050161292941604943,
+pen.x evaluates to 0.024359653479172433, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=150° q4=60°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p->y and pen.y is 0.0055924414213423812, which exceeds kPosTol, where
+p->y evaluates to 0.14189353293582072,
+pen.y evaluates to 0.1474859743571631, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=150° q4=60°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p->x and pen.x is 0.026381224403812499, which exceeds kPosTol, where
+p->x evaluates to 0.030599384449999094,
+pen.x evaluates to 0.0042181600461865948, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=150° q4=80°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p->y and pen.y is 0.0010153811872432306, which exceeds kPosTol, where
+p->y evaluates to 0.16113093158795733,
+pen.y evaluates to 0.16214631277520056, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=150° q4=80°
+
+[  FAILED  ] ForwardKinematics.MatchesMujocoSimulation (162 ms)
+[ RUN      ] ForwardKinematics.PenOffsetIsTakenIntoAccount
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:137: Failure
+The difference between std::hypot(p->x - a3[0], p->y - a3[1]) and std::hypot(geometry_.pen_dx, geometry_.pen_dy) is 0.026400757563753912, which exceeds kPosTol, where
+std::hypot(p->x - a3[0], p->y - a3[1]) evaluates to 1.1342688738841454e-12,
+std::hypot(geometry_.pen_dx, geometry_.pen_dy) evaluates to 0.026400757564888182, and
+kPosTol evaluates to 0.0001.
+
+[  FAILED  ] ForwardKinematics.PenOffsetIsTakenIntoAccount (2 ms)
+[ RUN      ] ForwardKinematics.UnassemblableConfigurationReturnsNullopt
+[       OK ] ForwardKinematics.UnassemblableConfigurationReturnsNullopt (2 ms)
+[----------] 4 tests from ForwardKinematics (171 ms total)
+
+[----------] Global test environment tear-down
+[==========] 4 tests from 1 test suite ran. (1260 ms total)
+[  PASSED  ] 1 test.
+[  FAILED  ] 3 tests, listed below:
+[  FAILED  ] ForwardKinematics.HomeConfiguration
+[  FAILED  ] ForwardKinematics.MatchesMujocoSimulation
+[  FAILED  ] ForwardKinematics.PenOffsetIsTakenIntoAccount
+
+ 3 FAILED TESTS
