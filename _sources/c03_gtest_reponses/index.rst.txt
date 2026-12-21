@@ -163,6 +163,7 @@ ROS 2 Jazzy.
    ex01_etat_initial
    ex02_isoler_un_test
    ex03_test_detecte_un_bug
+   ex04_casser_une_tolerance
 
 .. _Écrire des tests C++ avec Google Test: https://yguel.github.io/informatique_industrielle_avec_ROS2/c03_test_your_code/p03s02_write_tests_with_gtest.html
 .. _five_bars_kinematics/test/test_kinematics.cpp: https://github.com/yguel/informatique_industrielle_avec_ROS2/blob/23421c32fa2c30591ff2855b436d08403e44901e/mujoco/five_bars_ws/src/five_bars_kinematics/test/test_kinematics.cpp
