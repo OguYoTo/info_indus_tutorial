@@ -62,6 +62,7 @@
 <li class="toctree-l3"><a class="reference internal" href="ex02_isoler_un_test.html">Exercice 2 — Isoler un test</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ex03_test_detecte_un_bug.html">Exercice 3 — Vérifier qu’un test détecte un bug</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ex04_casser_une_tolerance.html">Exercice 4 — Casser une tolérance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ex05_ajouter_un_test.html">Exercice 5 — Ajouter un test</a></li>
 </ul>
 </li>
 </ul>
@@ -210,8 +211,8 @@ et une nouvelle variante du MGI qui prend en compte les débattements.</p>
 </section>
 <section id="le-role-de-chaque-test">
 <h2>Le rôle de chaque test<a class="headerlink" href="#le-role-de-chaque-test" title="Lien vers cette rubrique"></a></h2>
-<p>Le fichier <code class="docutils literal notranslate"><span class="pre">test_kinematics.cpp</span></code> livré contient 10 tests, répartis en trois suites. Chacun est
-responsable d’une propriété précise.</p>
+<p>Le fichier <code class="docutils literal notranslate"><span class="pre">test_kinematics.cpp</span></code> livré contient 10 tests, répartis en trois suites. L’exercice 5
+en ajoute un onzième. Chacun est responsable d’une propriété précise.</p>
 <table class="docutils align-default">
 <colgroup>
 <col style="width: 38.0%" />
@@ -264,6 +265,10 @@ responsable d’une propriété précise.</p>
 <td><p>Le MGI renvoie <code class="docutils literal notranslate"><span class="pre">nullopt</span></code> pour un point hors d’atteinte, et une solution pour un point
 atteignable.</p></td>
 </tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AcceptedPointsRespectJointLimits</span></code> (<a class="reference internal" href="ex05_ajouter_un_test.html#c03-gtest-ex05"><span class="std std-ref">exercice 5</span></a>)</p></td>
+<td><p>Le MGI avec limites n’accepte un point que si ses angles respectent les débattements des
+servos.</p></td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -285,6 +290,7 @@ ROS 2 Jazzy.</p>
 <li class="toctree-l1"><a class="reference internal" href="ex02_isoler_un_test.html">Exercice 2 — Isoler un test</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ex03_test_detecte_un_bug.html">Exercice 3 — Vérifier qu’un test détecte un bug</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ex04_casser_une_tolerance.html">Exercice 4 — Casser une tolérance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ex05_ajouter_un_test.html">Exercice 5 — Ajouter un test</a></li>
 </ul>
 </div>
 </section>

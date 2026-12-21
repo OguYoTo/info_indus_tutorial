@@ -91,9 +91,6 @@ La seule modification par rapport à l'exercice 3 :
    :language: diff
    :caption: test/test_kinematics.cpp
 
-Le commentaire indique toujours « 0.1 mm » alors que la valeur est de 2 mm : il faut le mettre à
-jour en même temps que la constante.
-
 ***********
 À retenir
 ***********

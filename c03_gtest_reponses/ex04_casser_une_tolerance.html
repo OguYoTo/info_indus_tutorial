@@ -27,6 +27,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="Exercice 5 — Ajouter un test" href="ex05_ajouter_un_test.html" />
     <link rel="prev" title="Exercice 3 — Vérifier qu’un test détecte un bug" href="ex03_test_detecte_un_bug.html" /> 
 </head>
 
@@ -65,6 +66,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#code">Code</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="ex05_ajouter_un_test.html">Exercice 5 — Ajouter un test</a></li>
 </ul>
 </li>
 </ul>
@@ -460,15 +462,13 @@ l”<a class="reference internal" href="ex03_test_detecte_un_bug.html#c03-gtest-
 <span class="w"> </span>namespace
 <span class="w"> </span>{
 <span class="gd">-constexpr double kPosTol = 1e-4;     // 0.1 mm entre modèle et simulation</span>
-<span class="gi">+constexpr double kPosTol = 2e-3;     // 0.1 mm entre modèle et simulation</span>
+<span class="gi">+constexpr double kPosTol = 2e-3;</span>
 <span class="w"> </span>constexpr double kAngleTol = 1e-3;   // rad
 <span class="w"> </span>constexpr double kReachTol = 5e-4;   // 0.5 mm après asservissement simulé
 <span class="w"> </span>
 </pre></div>
 </div>
 </div>
-<p>Le commentaire indique toujours « 0.1 mm » alors que la valeur est de 2 mm : il faut le mettre à
-jour en même temps que la constante.</p>
 <section id="a-retenir">
 <h3>À retenir<a class="headerlink" href="#a-retenir" title="Lien vers cette rubrique"></a></h3>
 <ul class="simple">
@@ -485,6 +485,7 @@ jour en même temps que la constante.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
         <a href="ex03_test_detecte_un_bug.html" class="btn btn-neutral float-left" title="Exercice 3 — Vérifier qu’un test détecte un bug" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="ex05_ajouter_un_test.html" class="btn btn-neutral float-right" title="Exercice 5 — Ajouter un test" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

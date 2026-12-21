@@ -1,0 +1,358 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercice 5 — Ajouter un test &mdash; Documentation HyHa_info_indus_tutorial 6/11</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2f145f6b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=9fa13950"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=30646c52"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="prev" title="Exercice 4 — Casser une tolérance" href="ex04_casser_une_tolerance.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            HyHa_info_indus_tutorial
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Réponses aux exercices : tests C++ avec Google Test</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#interet">Intérêt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#les-questions">Les questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#le-code-concerne">Le code concerné</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#le-role-de-chaque-test">Le rôle de chaque test</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#organisation-des-reponses">Organisation des réponses</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ex01_etat_initial.html">Exercice 1 — Prendre la mesure de l’état initial</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ex02_isoler_un_test.html">Exercice 2 — Isoler un test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ex03_test_detecte_un_bug.html">Exercice 3 — Vérifier qu’un test détecte un bug</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ex04_casser_une_tolerance.html">Exercice 4 — Casser une tolérance</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Exercice 5 — Ajouter un test</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#interet-de-la-question">Intérêt de la question</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#code">Code</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">HyHa_info_indus_tutorial</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Réponses aux exercices : tests C++ avec Google Test</a></li>
+      <li class="breadcrumb-item active">Exercice 5 — Ajouter un test</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/c03_gtest_reponses/ex05_ajouter_un_test.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="exercice-5-ajouter-un-test">
+<span id="c03-gtest-ex05"></span><h1>Exercice 5 — Ajouter un test<a class="headerlink" href="#exercice-5-ajouter-un-test" title="Lien vers cette rubrique"></a></h1>
+<dl class="simple">
+<dt><strong>Énoncé</strong></dt><dd><p>Les tests actuels ne vérifient pas les <strong>limites articulaires</strong> (<code class="docutils literal notranslate"><span class="pre">q1</span> <span class="pre">∈</span> <span class="pre">[30°,</span> <span class="pre">170°]</span></code>,
+<code class="docutils literal notranslate"><span class="pre">q4</span> <span class="pre">∈</span> <span class="pre">[10°,</span> <span class="pre">150°]</span></code>, voir <code class="docutils literal notranslate"><span class="pre">geometry.yaml</span></code>). Écrivez un test de la suite
+<code class="docutils literal notranslate"><span class="pre">InverseKinematics</span></code> qui vérifie qu’un point n’est accepté que si les angles renvoyés sont
+dans ces débattements. Faut-il modifier la spécification des fonctions ? Pourquoi ce choix
+n’est-il pas anodin ?</p>
+</dd>
+</dl>
+<p><strong>Réponse</strong></p>
+<p>Le test ajouté, <code class="docutils literal notranslate"><span class="pre">InverseKinematics.AcceptedPointsRespectJointLimits</span></code>, vérifie quatre choses :</p>
+<ol class="arabic simple">
+<li><p><strong>Les limites de référence sont les bonnes</strong> : celles du modèle MuJoCo correspondent à
+celles de <code class="docutils literal notranslate"><span class="pre">geometry.yaml</span></code>.</p></li>
+<li><p><strong>Un point hors limites est refusé</strong> : (150 mm ; 120 mm) est atteignable géométriquement, mais
+demande q4 ≈ −31°.</p></li>
+<li><p><strong>La zone de dessin reste accessible</strong> : ses 12 cibles sont acceptées. Un MGI qui refuserait
+tout ne passerait donc pas.</p></li>
+<li><p><strong>La règle est vraie partout</strong> : sur 6 161 points espacés de 5 mm, un point est accepté si, et
+seulement si, une solution existe et respecte les limites.</p></li>
+</ol>
+<p><strong>Faut-il modifier la spécification ? Oui.</strong> Elle dit que le MGI renvoie <code class="docutils literal notranslate"><span class="pre">nullopt</span></code> « si le point
+n’est pas atteignable », au sens géométrique. Le nouveau test demande de refuser des points
+géométriquement atteignables : il contredit donc la spécification actuelle.</p>
+<p>Plutôt que de changer le sens de la fonction existante, on ajoute une seconde version qui reçoit
+les limites en paramètre : <code class="docutils literal notranslate"><span class="pre">inverseKinematics(p,</span> <span class="pre">geometry,</span> <span class="pre">limits)</span></code>. La première ne change pas,
+et les 10 tests livrés restent valables.</p>
+<p><strong>Ce choix n’est pas anodin</strong>, parce que :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">nullopt</span></code> a maintenant deux sens, « hors d’atteinte » ou « hors limites », et l’appelant ne
+peut pas les distinguer ;</p></li>
+<li><p>le modèle géométrique dépend désormais des servos : en changer peut changer le résultat ;</p></li>
+<li><p>sans cette vérification, le servo bloque la consigne à sa limite sans prévenir, et le stylo
+s’arrête ailleurs que sur la cible.</p></li>
+</ul>
+<p><strong>Amélioration possible</strong> : ce test est long, car il vérifie quatre choses à la fois. On pourrait le
+découper en quatre tests, un par vérification. En cas d’échec, le nom du test indiquerait
+directement la cause, et une vérification en échec n’empêcherait plus les suivantes de s’exécuter.</p>
+<section id="interet-de-la-question">
+<h2>Intérêt de la question<a class="headerlink" href="#interet-de-la-question" title="Lien vers cette rubrique"></a></h2>
+<p>Un nouveau test peut révéler que la spécification est incomplète. Il faut alors la faire évoluer
+de façon visible, avant d’écrire le code.</p>
+<section id="preuves">
+<h3>Preuves<a class="headerlink" href="#preuves" title="Lien vers cette rubrique"></a></h3>
+<p>Dans le conteneur Docker, avec le MGD et le MGI implémentés et le nouveau test, les 11 tests
+passent :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./build/five_bars_kinematics/test_kinematics_cpp
+</pre></div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">Sortie complète de <code class="docutils literal notranslate"><span class="pre">test_kinematics_cpp</span></code></span><a class="headerlink" href="#id1" title="Lien vers ce code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 11 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+[       OK ] SimulationHarness.HomePenPositionMatchesCad (3 ms)
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (10 ms)
+[----------] 2 tests from SimulationHarness (14 ms total)
+
+[----------] 4 tests from ForwardKinematics
+[ RUN      ] ForwardKinematics.HomeConfiguration
+[       OK ] ForwardKinematics.HomeConfiguration (4 ms)
+[ RUN      ] ForwardKinematics.MatchesMujocoSimulation
+[       OK ] ForwardKinematics.MatchesMujocoSimulation (186 ms)
+[ RUN      ] ForwardKinematics.PenOffsetIsTakenIntoAccount
+[       OK ] ForwardKinematics.PenOffsetIsTakenIntoAccount (3 ms)
+[ RUN      ] ForwardKinematics.UnassemblableConfigurationReturnsNullopt
+[       OK ] ForwardKinematics.UnassemblableConfigurationReturnsNullopt (3 ms)
+[----------] 4 tests from ForwardKinematics (198 ms total)
+
+[----------] 5 tests from InverseKinematics
+[ RUN      ] InverseKinematics.MatchesMujocoSimulation
+[       OK ] InverseKinematics.MatchesMujocoSimulation (169 ms)
+[ RUN      ] InverseKinematics.ReachesTargetsInSimulation
+[       OK ] InverseKinematics.ReachesTargetsInSimulation (112 ms)
+[ RUN      ] InverseKinematics.InverseOfForwardIsIdentity
+[       OK ] InverseKinematics.InverseOfForwardIsIdentity (4 ms)
+[ RUN      ] InverseKinematics.UnreachablePointReturnsNullopt
+[       OK ] InverseKinematics.UnreachablePointReturnsNullopt (3 ms)
+[ RUN      ] InverseKinematics.AcceptedPointsRespectJointLimits
+[       OK ] InverseKinematics.AcceptedPointsRespectJointLimits (15 ms)
+[----------] 5 tests from InverseKinematics (306 ms total)
+
+[----------] Global test environment tear-down
+[==========] 11 tests from 3 test suites ran. (6090 ms total)
+[  PASSED  ] 11 tests.
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="code">
+<h2>Code<a class="headerlink" href="#code" title="Lien vers cette rubrique"></a></h2>
+<p>La spécification ajoutée :</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">include/five_bars_kinematics/kinematics.hpp</span><a class="headerlink" href="#id2" title="Lien vers ce code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">/// Modèle géométrique inverse AVEC débattements (exercice 5 de p03s02) :</span>
+<span class="c1">/// comme la version géométrique, mais renvoie aussi std::nullopt si la solution du mode</span>
+<span class="c1">/// d'assemblage du robot sort des débattements. L'autre mode d'assemblage n'est pas cherché.</span>
+<span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">JointAngles</span><span class="o">&gt;</span><span class="w"> </span><span class="n">inverseKinematics</span><span class="p">(</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">PenPosition</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Geometry</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">geometry</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">JointLimits</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">limits</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<p>Son implémentation, qui réutilise la version géométrique :</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">src/kinematics.cpp</span><a class="headerlink" href="#id3" title="Lien vers ce code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">JointAngles</span><span class="o">&gt;</span><span class="w"> </span><span class="n">inverseKinematics</span><span class="p">(</span>
+<span class="w">                                       </span><span class="k">const</span><span class="w"> </span><span class="n">PenPosition</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">p</span><span class="p">,</span>
+<span class="w">                                       </span><span class="k">const</span><span class="w"> </span><span class="n">Geometry</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">geometry</span><span class="p">,</span>
+<span class="w">                                       </span><span class="k">const</span><span class="w"> </span><span class="n">JointLimits</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">limits</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="c1">// renvoie std::nullopt si le point est inatteignable</span>
+<span class="w">  </span><span class="c1">// ou si les angles calculés sont hors limites.</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">inverseKinematics</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">geometry</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">q</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">withinLimits</span><span class="p">(</span><span class="o">*</span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="n">limits</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">nullopt</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">q</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>Le test ajouté :</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">test/test_kinematics.cpp</span><a class="headerlink" href="#id4" title="Lien vers ce code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// ------------------------------------------- débattements (exercice 5 de p03s02)</span>
+<span class="k">namespace</span>
+<span class="p">{</span>
+<span class="c1">// Débattements lus dans le modèle MuJoCo (attribut range des pivots moteurs), qui est</span>
+<span class="c1">// généré depuis la section `limits` de geometry.yaml.</span>
+<span class="n">JointLimits</span><span class="w"> </span><span class="nf">jointLimits</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">mjModel</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">m</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">j1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mj_name2id</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">mjOBJ_JOINT</span><span class="p">,</span><span class="w"> </span><span class="s">"joint_q1"</span><span class="p">);</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">j4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mj_name2id</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">mjOBJ_JOINT</span><span class="p">,</span><span class="w"> </span><span class="s">"joint_q4"</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="n">m</span><span class="o">-&gt;</span><span class="n">jnt_range</span><span class="p">[</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">j1</span><span class="p">],</span><span class="w"> </span>
+<span class="w">        </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">jnt_range</span><span class="p">[</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">j1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span>
+<span class="w">        </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">jnt_range</span><span class="p">[</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">j4</span><span class="p">],</span><span class="w"> </span>
+<span class="w">        </span><span class="n">m</span><span class="o">-&gt;</span><span class="n">jnt_range</span><span class="p">[</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">j4</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">]};</span>
+<span class="p">}</span>
+
+<span class="c1">// Vérification écrite ICI, indépendamment de five_bars_kinematics::withinLimits.</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">inside</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">JointAngles</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">JointLimits</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">l</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">q</span><span class="p">.</span><span class="n">q1</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">q1_min</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>
+<span class="w">         </span><span class="n">q</span><span class="p">.</span><span class="n">q1</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">q1_max</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>
+<span class="w">         </span><span class="n">q</span><span class="p">.</span><span class="n">q4</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">q4_min</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>
+<span class="w">         </span><span class="n">q</span><span class="p">.</span><span class="n">q4</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">q4_max</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="p">}</span><span class="w">  </span><span class="c1">// namespace</span>
+
+
+<span class="n">TEST_F</span><span class="p">(</span><span class="n">InverseKinematics</span><span class="p">,</span><span class="w"> </span><span class="n">AcceptedPointsRespectJointLimits</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">JointLimits</span><span class="w"> </span><span class="n">limits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">jointLimits</span><span class="p">(</span><span class="n">sim_</span><span class="o">-&gt;</span><span class="n">model</span><span class="p">());</span>
+
+<span class="w">  </span><span class="c1">// 0. L'oracle d'abord : les débattements du modèle sont ceux de geometry.yaml.</span>
+<span class="w">  </span><span class="c1">// le modèle a-t-il bien les bornes de geometry.yaml ? </span>
+<span class="w">  </span><span class="c1">// Si quelqu'un régénère le MJCF avec d'autres bornes, on veut le savoir</span>
+<span class="w">  </span><span class="n">EXPECT_NEAR</span><span class="p">(</span><span class="n">limits</span><span class="p">.</span><span class="n">q1_min</span><span class="p">,</span><span class="w"> </span><span class="n">deg</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span><span class="w"> </span><span class="mf">1e-3</span><span class="p">);</span>
+<span class="w">  </span><span class="n">EXPECT_NEAR</span><span class="p">(</span><span class="n">limits</span><span class="p">.</span><span class="n">q1_max</span><span class="p">,</span><span class="w"> </span><span class="n">deg</span><span class="p">(</span><span class="mi">170</span><span class="p">),</span><span class="w"> </span><span class="mf">1e-3</span><span class="p">);</span>
+<span class="w">  </span><span class="n">EXPECT_NEAR</span><span class="p">(</span><span class="n">limits</span><span class="p">.</span><span class="n">q4_min</span><span class="p">,</span><span class="w"> </span><span class="n">deg</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span><span class="w"> </span><span class="mf">1e-3</span><span class="p">);</span>
+<span class="w">  </span><span class="n">EXPECT_NEAR</span><span class="p">(</span><span class="n">limits</span><span class="p">.</span><span class="n">q4_max</span><span class="p">,</span><span class="w"> </span><span class="n">deg</span><span class="p">(</span><span class="mi">150</span><span class="p">),</span><span class="w"> </span><span class="mf">1e-3</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// 1. Un point atteignable géométriquement mais hors débattements (q4 ≈ -31°) est refusé.</span>
+<span class="w">  </span><span class="cm">/*Les deux premières vérifications testent le cas de test lui-même : </span>
+<span class="cm">   le point doit être atteignable sans bornes, et vraiment hors bornes. </span>
+<span class="cm">   Sinon le dernier EXPECT_FALSE passerait pour une mauvaise raison. </span>
+<span class="cm">   ASSERT arrête le test si le point n'a pas de solution, car *geometric planterait ensuite.*/</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">PenPosition</span><span class="w"> </span><span class="n">beyond</span><span class="p">{</span><span class="mf">0.15</span><span class="p">,</span><span class="w"> </span><span class="mf">0.12</span><span class="p">};</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">geometric</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">inverseKinematics</span><span class="p">(</span><span class="n">beyond</span><span class="p">,</span><span class="w"> </span><span class="n">geometry_</span><span class="p">);</span>
+<span class="w">  </span><span class="n">ASSERT_TRUE</span><span class="p">(</span><span class="n">geometric</span><span class="p">.</span><span class="n">has_value</span><span class="p">())</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"le point doit être atteignable sans débattements"</span><span class="p">;</span>
+<span class="w">  </span><span class="n">EXPECT_FALSE</span><span class="p">(</span><span class="n">inside</span><span class="p">(</span><span class="o">*</span><span class="n">geometric</span><span class="p">,</span><span class="w"> </span><span class="n">limits</span><span class="p">))</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"le point doit sortir des débattements"</span><span class="p">;</span>
+<span class="w">  </span><span class="n">EXPECT_FALSE</span><span class="p">(</span><span class="n">inverseKinematics</span><span class="p">(</span><span class="n">beyond</span><span class="p">,</span><span class="w"> </span><span class="n">geometry_</span><span class="p">,</span><span class="w"> </span><span class="n">limits</span><span class="p">).</span><span class="n">has_value</span><span class="p">());</span>
+
+<span class="w">  </span><span class="c1">// 2. Toute la zone de dessin doit rester accessible : </span>
+<span class="w">  </span><span class="c1">// les débattements ne doivent rien y refuser. </span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">target</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">xyTargets</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">SCOPED_TRACE</span><span class="p">(</span><span class="n">testing</span><span class="o">::</span><span class="n">Message</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"cible x="</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">target</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" y="</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">target</span><span class="p">.</span><span class="n">y</span><span class="p">);</span>
+<span class="w">    </span><span class="n">EXPECT_TRUE</span><span class="p">(</span><span class="n">inverseKinematics</span><span class="p">(</span><span class="n">target</span><span class="p">,</span><span class="w"> </span><span class="n">geometry_</span><span class="p">,</span><span class="w"> </span><span class="n">limits</span><span class="p">).</span><span class="n">has_value</span><span class="p">());</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c1">// 3. Balayage de tout le plan, maille de 5 mm : un point est accepté SI ET SEULEMENT SI</span>
+<span class="w">  </span><span class="c1">//    la solution géométrique existe et est dans les débattements. </span>
+<span class="w">  </span><span class="c1">// Ce qui fait +6°000 appel à inverseKinematics() et +6°000 vérifications de débattements.</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">accepted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">rejected_by_limits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-40</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">60</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">60</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">const</span><span class="w"> </span><span class="n">PenPosition</span><span class="w"> </span><span class="n">p</span><span class="p">{</span><span class="mf">0.005</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="mf">0.005</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">j</span><span class="p">};</span>
+<span class="w">      </span><span class="n">SCOPED_TRACE</span><span class="p">(</span><span class="n">testing</span><span class="o">::</span><span class="n">Message</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"x="</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" y="</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">y</span><span class="p">);</span>
+<span class="w">      </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">inverseKinematics</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">geometry_</span><span class="p">);</span>
+<span class="w">      </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">inverseKinematics</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">geometry_</span><span class="p">,</span><span class="w"> </span><span class="n">limits</span><span class="p">);</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="o">++</span><span class="n">accepted</span><span class="p">;</span>
+<span class="w">        </span><span class="n">EXPECT_TRUE</span><span class="p">(</span><span class="n">inside</span><span class="p">(</span><span class="o">*</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">limits</span><span class="p">))</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"point accepté hors débattements"</span><span class="p">;</span>
+<span class="w">        </span><span class="n">ASSERT_TRUE</span><span class="p">(</span><span class="n">g</span><span class="p">.</span><span class="n">has_value</span><span class="p">());</span>
+<span class="w">        </span><span class="n">EXPECT_NEAR</span><span class="p">(</span><span class="n">r</span><span class="o">-&gt;</span><span class="n">q1</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="o">-&gt;</span><span class="n">q1</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-12</span><span class="p">);</span><span class="w">  </span><span class="c1">// les débattements ne changent pas la solution</span>
+<span class="w">        </span><span class="n">EXPECT_NEAR</span><span class="p">(</span><span class="n">r</span><span class="o">-&gt;</span><span class="n">q4</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="o">-&gt;</span><span class="n">q4</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-12</span><span class="p">);</span>
+<span class="w">      </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">g</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="o">++</span><span class="n">rejected_by_limits</span><span class="p">;</span>
+<span class="w">        </span><span class="n">EXPECT_FALSE</span><span class="p">(</span><span class="n">inside</span><span class="p">(</span><span class="o">*</span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="n">limits</span><span class="p">))</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"point refusé alors qu'il est dans les débattements"</span><span class="p">;</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="c1">// Le balayage doit exercer les deux cas, sinon il ne prouve rien.</span>
+<span class="w">  </span><span class="n">EXPECT_GT</span><span class="p">(</span><span class="n">accepted</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">  </span><span class="n">EXPECT_GT</span><span class="p">(</span><span class="n">rejected_by_limits</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>Toutes les modifications, avec le MGD et le MGI complets :
+<a class="reference download internal" download="" href="../_downloads/a120eb9acd1675f88d71bf9fbad16a0c/ex05_modifications.diff"><code class="xref download docutils literal notranslate"><span class="pre">ex05_modifications.diff</span></code></a>.</p>
+<section id="a-retenir">
+<h3>À retenir<a class="headerlink" href="#a-retenir" title="Lien vers cette rubrique"></a></h3>
+<ul class="simple">
+<li><p>Un test qui exige un comportement nouveau oblige à revoir la <strong>spécification</strong> avant le code.</p></li>
+<li><p>Ajouter une nouvelle fonction se voit ; changer le sens d’une fonction existante ne se voit pas.</p></li>
+<li><p>Tester aussi ce qui doit être <strong>accepté</strong> : sinon, un code qui refuse tout passerait.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="ex04_casser_une_tolerance.html" class="btn btn-neutral float-left" title="Exercice 4 — Casser une tolérance" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yohann Holler.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
