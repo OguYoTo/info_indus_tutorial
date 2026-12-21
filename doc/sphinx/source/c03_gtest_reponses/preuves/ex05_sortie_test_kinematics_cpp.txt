@@ -1,0 +1,37 @@
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 11 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+[       OK ] SimulationHarness.HomePenPositionMatchesCad (3 ms)
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (10 ms)
+[----------] 2 tests from SimulationHarness (14 ms total)
+
+[----------] 4 tests from ForwardKinematics
+[ RUN      ] ForwardKinematics.HomeConfiguration
+[       OK ] ForwardKinematics.HomeConfiguration (4 ms)
+[ RUN      ] ForwardKinematics.MatchesMujocoSimulation
+[       OK ] ForwardKinematics.MatchesMujocoSimulation (186 ms)
+[ RUN      ] ForwardKinematics.PenOffsetIsTakenIntoAccount
+[       OK ] ForwardKinematics.PenOffsetIsTakenIntoAccount (3 ms)
+[ RUN      ] ForwardKinematics.UnassemblableConfigurationReturnsNullopt
+[       OK ] ForwardKinematics.UnassemblableConfigurationReturnsNullopt (3 ms)
+[----------] 4 tests from ForwardKinematics (198 ms total)
+
+[----------] 5 tests from InverseKinematics
+[ RUN      ] InverseKinematics.MatchesMujocoSimulation
+[       OK ] InverseKinematics.MatchesMujocoSimulation (169 ms)
+[ RUN      ] InverseKinematics.ReachesTargetsInSimulation
+[       OK ] InverseKinematics.ReachesTargetsInSimulation (112 ms)
+[ RUN      ] InverseKinematics.InverseOfForwardIsIdentity
+[       OK ] InverseKinematics.InverseOfForwardIsIdentity (4 ms)
+[ RUN      ] InverseKinematics.UnreachablePointReturnsNullopt
+[       OK ] InverseKinematics.UnreachablePointReturnsNullopt (3 ms)
+[ RUN      ] InverseKinematics.AcceptedPointsRespectJointLimits
+[       OK ] InverseKinematics.AcceptedPointsRespectJointLimits (15 ms)
+[----------] 5 tests from InverseKinematics (306 ms total)
+
+[----------] Global test environment tear-down
+[==========] 11 tests from 3 test suites ran. (6090 ms total)
+[  PASSED  ] 11 tests.

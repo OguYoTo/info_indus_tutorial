@@ -1,0 +1,269 @@
+diff --git a/mujoco/five_bars_ws/src/five_bars_kinematics/include/five_bars_kinematics/kinematics.hpp b/mujoco/five_bars_ws/src/five_bars_kinematics/include/five_bars_kinematics/kinematics.hpp
+index 4096dda..48d6894 100644
+--- a/mujoco/five_bars_ws/src/five_bars_kinematics/include/five_bars_kinematics/kinematics.hpp
++++ b/mujoco/five_bars_ws/src/five_bars_kinematics/include/five_bars_kinematics/kinematics.hpp
+@@ -60,6 +60,25 @@ std::optional<PenPosition> forwardKinematics(const JointAngles & q, const Geomet
+ /// @return std::nullopt si le point n'est pas atteignable.
+ std::optional<JointAngles> inverseKinematics(const PenPosition & p, const Geometry & geometry);
+ 
++/// Débattements des actionneurs, en angle absolu (rad). Voir la section `limits` de
++/// five_bars_description/config/geometry.yaml (ou les `range` des pivots du MJCF).
++struct JointLimits
++{
++  double q1_min;
++  double q1_max;
++  double q4_min;
++  double q4_max;
++};
++
++/// true si q1 et q4 sont dans leurs débattements (bornes comprises).
++bool withinLimits(const JointAngles & q, const JointLimits & limits);
++
++/// Modèle géométrique inverse AVEC débattements (exercice 5 de p03s02) :
++/// comme la version géométrique, mais renvoie aussi std::nullopt si la solution du mode
++/// d'assemblage du robot sort des débattements. L'autre mode d'assemblage n'est pas cherché.
++std::optional<JointAngles> inverseKinematics(
++  const PenPosition & p, const Geometry & geometry, const JointLimits & limits);
++
+ }  // namespace five_bars_kinematics
+ 
+ #endif  // FIVE_BARS_KINEMATICS__KINEMATICS_HPP_
+diff --git a/mujoco/five_bars_ws/src/five_bars_kinematics/src/kinematics.cpp b/mujoco/five_bars_ws/src/five_bars_kinematics/src/kinematics.cpp
+index 1878dfa..9736ec7 100644
+--- a/mujoco/five_bars_ws/src/five_bars_kinematics/src/kinematics.cpp
++++ b/mujoco/five_bars_ws/src/five_bars_kinematics/src/kinematics.cpp
+@@ -1,21 +1,116 @@
+-// Modèles géométriques du système 5 barres — À IMPLÉMENTER.
++// Modèles géométriques du système 5 barres.
+ // Voir include/five_bars_kinematics/kinematics.hpp pour les conventions.
+ 
+ #include "five_bars_kinematics/kinematics.hpp"
+ 
++#include <algorithm>
++#include <cmath>
++
+ namespace five_bars_kinematics
+ {
+ 
+-std::optional<PenPosition> forwardKinematics(const JointAngles & /*q*/, const Geometry & /*geometry*/)
++namespace
++{
++
++struct Point
++{
++  double x;
++  double y;
++};
++
++/// Intersection du cercle (c1, r1) et du cercle (c2, r2).
++/// left = true : le point à GAUCHE du vecteur c1 -> c2 ; false : celui à DROITE.
++/// std::nullopt si les cercles ne se coupent pas (ou sont concentriques).
++std::optional<Point> circleIntersection(Point c1, double r1, Point c2, double r2, bool left)
++{
++  const double d = std::hypot(c2.x - c1.x, c2.y - c1.y);
++  if (d <= 0.0 || d > r1 + r2 || d < std::abs(r1 - r2)) {
++    return std::nullopt;
++  }
++  const double ex = (c2.x - c1.x) / d;  // vecteur unitaire c1 -> c2
++  const double ey = (c2.y - c1.y) / d;
++  const double a = (r1 * r1 - r2 * r2 + d * d) / (2.0 * d);  // projection sur c1 -> c2
++  const double h = std::sqrt(std::max(r1 * r1 - a * a, 0.0));  // distance à la droite c1c2
++  const double s = left ? 1.0 : -1.0;  // (-ey, ex) est la normale à gauche
++  return Point{c1.x + a * ex - s * h * ey, c1.y + a * ey + s * h * ex};
++}
++
++}  // namespace
++
++std::optional<PenPosition> forwardKinematics(const JointAngles & q, 
++                                            const Geometry & geometry)
++{
++  // Extrémités des bras moteurs.
++  const Point a2{geometry.l1 * std::cos(q.q1), geometry.l1 * std::sin(q.q1)};
++  const Point a4{geometry.l0 + geometry.l4 * std::cos(q.q4), geometry.l4 * std::sin(q.q4)};
++
++  // Fermeture de la chaîne : A3 sur le cercle (A2, l2) et le cercle (A4, l3),
++  // à GAUCHE du vecteur A2 -> A4 (mode d'assemblage du robot).
++  const auto a3 = circleIntersection(a2, geometry.l2, a4, geometry.l3, true);
++  if (!a3) {
++    return std::nullopt;
++  }
++
++  // Pointe du stylo : P = A3 + pen_dx * u2 + pen_dy * v2.
++  const double ux = (a3->x - a2.x) / geometry.l2;
++  const double uy = (a3->y - a2.y) / geometry.l2;
++  return PenPosition{
++    a3->x + geometry.pen_dx * ux - geometry.pen_dy * uy,
++    a3->y + geometry.pen_dx * uy + geometry.pen_dy * ux};
++}
++
++// Surcharge 1 : on ne vérifie pas les limites des servos.
++std::optional<JointAngles> inverseKinematics(const PenPosition & p, 
++                                            const Geometry & geometry)
+ {
+-  // TODO : implémenter le modèle géométrique direct.
+-  return std::nullopt;
++  // Le stylo est fixe dans le repère de l'avant-bras gauche : vu de A2, il est à la
++  // distance lp, sous l'angle beta par rapport à la direction A2 -> A3.
++  const double lp = std::hypot(geometry.l2 + geometry.pen_dx, geometry.pen_dy);
++  const double beta = std::atan2(geometry.pen_dy, geometry.l2 + geometry.pen_dx);
++
++  // 1. A2 sur le cercle (A1, l1) et le cercle (P, lp), à GAUCHE du vecteur A1 -> P.
++  const Point a1{0.0, 0.0};
++  const Point pen{p.x, p.y};
++  const auto a2 = circleIntersection(a1, geometry.l1, pen, lp, true);
++  if (!a2) {
++    return std::nullopt;
++  }
++
++  // 2. A3 : la direction A2 -> A3 est celle de A2 -> P, tournée de -beta.
++  const double theta2 = std::atan2(p.y - a2->y, p.x - a2->x) - beta;
++  const Point a3{a2->x + geometry.l2 * std::cos(theta2), a2->y + geometry.l2 * std::sin(theta2)};
++
++  // 3. A4 sur le cercle (A5, l4) et le cercle (A3, l3), à DROITE du vecteur A5 -> A3.
++  const Point a5{geometry.l0, 0.0};
++  const auto a4 = circleIntersection(a5, geometry.l4, a3, geometry.l3, false);
++  if (!a4) {
++    return std::nullopt;
++  }
++
++  // Angles absolus des bras, dans ]-pi, pi].
++  return JointAngles{std::atan2(a2->y, a2->x), std::atan2(a4->y, a4->x - geometry.l0)};
+ }
+ 
+-std::optional<JointAngles> inverseKinematics(const PenPosition & /*p*/, const Geometry & /*geometry*/)
++// Surcharge 2 : on vérifie les limites des servos.
++std::optional<JointAngles> inverseKinematics(
++                                       const PenPosition & p, 
++                                       const Geometry & geometry, 
++                                       const JointLimits & limits)
++{
++  // renvoie std::nullopt si le point est inatteignable 
++  // ou si les angles calculés sont hors limites.
++  const auto q = inverseKinematics(p, geometry);
++  if (!q || !withinLimits(*q, limits)) {
++    return std::nullopt;
++  }
++  return q;
++}
++
++
++bool withinLimits(const JointAngles & q, const JointLimits & limits)
+ {
+-  // TODO : implémenter le modèle géométrique inverse.
+-  return std::nullopt;
++  return q.q1 >= limits.q1_min && q.q1 <= limits.q1_max &&
++         q.q4 >= limits.q4_min && q.q4 <= limits.q4_max;
+ }
+ 
+ }  // namespace five_bars_kinematics
+diff --git a/mujoco/five_bars_ws/src/five_bars_kinematics/test/test_kinematics.cpp b/mujoco/five_bars_ws/src/five_bars_kinematics/test/test_kinematics.cpp
+index b870b86..32fc07d 100644
+--- a/mujoco/five_bars_ws/src/five_bars_kinematics/test/test_kinematics.cpp
++++ b/mujoco/five_bars_ws/src/five_bars_kinematics/test/test_kinematics.cpp
+@@ -21,6 +21,7 @@ using five_bars_kinematics::forwardKinematics;
+ using five_bars_kinematics::Geometry;
+ using five_bars_kinematics::inverseKinematics;
+ using five_bars_kinematics::JointAngles;
++using five_bars_kinematics::JointLimits;
+ using five_bars_kinematics::PenPosition;
+ using five_bars_test::MujocoFiveBars;
+ 
+@@ -74,7 +75,7 @@ protected:
+   /// Asservit (q1, q4) depuis 'home' ; renvoie les angles mesurés et la position du stylo.
+   std::pair<JointAngles, PenPosition> simulate(double q1, double q4)
+   {
+-    sim_->reset();
++    sim_->reset(); // redondance pour garantir que chaque test part de la même configuration
+     EXPECT_TRUE(sim_->settle(q1, q4)) << "la simulation n'a pas convergé";
+     EXPECT_LT(sim_->closureError(), 1e-6) << "chaîne non fermée dans la simulation";
+     return {sim_->measuredAngles(), sim_->penPosition()};
+@@ -192,3 +193,89 @@ TEST_F(InverseKinematics, UnreachablePointReturnsNullopt)
+   EXPECT_FALSE(inverseKinematics({0.5, 0.5}, geometry_).has_value());  // trop loin
+   EXPECT_FALSE(inverseKinematics({0.0, 0.0}, geometry_).has_value());  // sur l'axe moteur
+ }
++
++
++
++// ------------------------------------------- débattements (exercice 5 de p03s02)
++namespace
++{
++// Débattements lus dans le modèle MuJoCo (attribut range des pivots moteurs), qui est
++// généré depuis la section `limits` de geometry.yaml.
++JointLimits jointLimits(const mjModel * m)
++{
++  const int j1 = mj_name2id(m, mjOBJ_JOINT, "joint_q1");
++  const int j4 = mj_name2id(m, mjOBJ_JOINT, "joint_q4");
++  return {m->jnt_range[2 * j1], 
++        m->jnt_range[2 * j1 + 1], 
++        m->jnt_range[2 * j4], 
++        m->jnt_range[2 * j4 + 1]};
++}
++
++// Vérification écrite ICI, indépendamment de five_bars_kinematics::withinLimits.
++bool inside(const JointAngles & q, const JointLimits & l)
++{
++  return q.q1 >= l.q1_min && 
++         q.q1 <= l.q1_max && 
++         q.q4 >= l.q4_min && 
++         q.q4 <= l.q4_max;
++}
++}  // namespace
++
++
++TEST_F(InverseKinematics, AcceptedPointsRespectJointLimits)
++{
++  const JointLimits limits = jointLimits(sim_->model());
++
++  // 0. L'oracle d'abord : les débattements du modèle sont ceux de geometry.yaml.
++  // le modèle a-t-il bien les bornes de geometry.yaml ? 
++  // Si quelqu'un régénère le MJCF avec d'autres bornes, on veut le savoir
++  EXPECT_NEAR(limits.q1_min, deg(30), 1e-3);
++  EXPECT_NEAR(limits.q1_max, deg(170), 1e-3);
++  EXPECT_NEAR(limits.q4_min, deg(10), 1e-3);
++  EXPECT_NEAR(limits.q4_max, deg(150), 1e-3);
++
++  // 1. Un point atteignable géométriquement mais hors débattements (q4 ≈ -31°) est refusé.
++  /*Les deux premières vérifications testent le cas de test lui-même : 
++   le point doit être atteignable sans bornes, et vraiment hors bornes. 
++   Sinon le dernier EXPECT_FALSE passerait pour une mauvaise raison. 
++   ASSERT arrête le test si le point n'a pas de solution, car *geometric planterait ensuite.*/
++  const PenPosition beyond{0.15, 0.12};
++  const auto geometric = inverseKinematics(beyond, geometry_);
++  ASSERT_TRUE(geometric.has_value()) << "le point doit être atteignable sans débattements";
++  EXPECT_FALSE(inside(*geometric, limits)) << "le point doit sortir des débattements";
++  EXPECT_FALSE(inverseKinematics(beyond, geometry_, limits).has_value());
++
++  // 2. Toute la zone de dessin doit rester accessible : 
++  // les débattements ne doivent rien y refuser. 
++  for (const auto & target : xyTargets()) {
++    SCOPED_TRACE(testing::Message() << "cible x=" << target.x << " y=" << target.y);
++    EXPECT_TRUE(inverseKinematics(target, geometry_, limits).has_value());
++  }
++
++  // 3. Balayage de tout le plan, maille de 5 mm : un point est accepté SI ET SEULEMENT SI
++  //    la solution géométrique existe et est dans les débattements. 
++  // Ce qui fait +6°000 appel à inverseKinematics() et +6°000 vérifications de débattements.
++  int accepted = 0;
++  int rejected_by_limits = 0;
++  for (int i = -40; i <= 60; ++i) {
++    for (int j = 0; j <= 60; ++j) {
++      const PenPosition p{0.005 * i, 0.005 * j};
++      SCOPED_TRACE(testing::Message() << "x=" << p.x << " y=" << p.y);
++      const auto g = inverseKinematics(p, geometry_);
++      const auto r = inverseKinematics(p, geometry_, limits);
++      if (r) {
++        ++accepted;
++        EXPECT_TRUE(inside(*r, limits)) << "point accepté hors débattements";
++        ASSERT_TRUE(g.has_value());
++        EXPECT_NEAR(r->q1, g->q1, 1e-12);  // les débattements ne changent pas la solution
++        EXPECT_NEAR(r->q4, g->q4, 1e-12);
++      } else if (g) {
++        ++rejected_by_limits;
++        EXPECT_FALSE(inside(*g, limits)) << "point refusé alors qu'il est dans les débattements";
++      }
++    }
++  }
++  // Le balayage doit exercer les deux cas, sinon il ne prouve rien.
++  EXPECT_GT(accepted, 0);
++  EXPECT_GT(rejected_by_limits, 0);
++}

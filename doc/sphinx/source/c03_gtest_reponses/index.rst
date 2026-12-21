@@ -104,8 +104,8 @@ et une nouvelle variante du MGI qui prend en compte les débattements.
 Le rôle de chaque test
 ****************************
 
-Le fichier ``test_kinematics.cpp`` livré contient 10 tests, répartis en trois suites. Chacun est
-responsable d'une propriété précise.
+Le fichier ``test_kinematics.cpp`` livré contient 10 tests, répartis en trois suites. L'exercice 5
+en ajoute un onzième. Chacun est responsable d'une propriété précise.
 
 .. list-table::
    :header-rows: 1
@@ -141,6 +141,9 @@ responsable d'une propriété précise.
    * - ``UnreachablePointReturnsNullopt``
      - Le MGI renvoie ``nullopt`` pour un point hors d'atteinte, et une solution pour un point
        atteignable.
+   * - ``AcceptedPointsRespectJointLimits`` (:ref:`exercice 5 <c03_gtest_ex05>`)
+     - Le MGI avec limites n'accepte un point que si ses angles respectent les débattements des
+       servos.
 
 *****************************
 Organisation des réponses
@@ -164,6 +167,7 @@ ROS 2 Jazzy.
    ex02_isoler_un_test
    ex03_test_detecte_un_bug
    ex04_casser_une_tolerance
+   ex05_ajouter_un_test
 
 .. _Écrire des tests C++ avec Google Test: https://yguel.github.io/informatique_industrielle_avec_ROS2/c03_test_your_code/p03s02_write_tests_with_gtest.html
 .. _five_bars_kinematics/test/test_kinematics.cpp: https://github.com/yguel/informatique_industrielle_avec_ROS2/blob/23421c32fa2c30591ff2855b436d08403e44901e/mujoco/five_bars_ws/src/five_bars_kinematics/test/test_kinematics.cpp
