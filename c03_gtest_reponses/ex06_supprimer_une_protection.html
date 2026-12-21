@@ -1,0 +1,567 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercice 6 — Supprimer une protection &mdash; Documentation HyHa_info_indus_tutorial 6/11</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2f145f6b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=9fa13950"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=30646c52"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="prev" title="Exercice 5 — Ajouter un test" href="ex05_ajouter_un_test.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            HyHa_info_indus_tutorial
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Réponses aux exercices : tests C++ avec Google Test</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#interet">Intérêt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#les-questions">Les questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#le-code-concerne">Le code concerné</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#le-role-de-chaque-test">Le rôle de chaque test</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#organisation-des-reponses">Organisation des réponses</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ex01_etat_initial.html">Exercice 1 — Prendre la mesure de l’état initial</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ex02_isoler_un_test.html">Exercice 2 — Isoler un test</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ex03_test_detecte_un_bug.html">Exercice 3 — Vérifier qu’un test détecte un bug</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ex04_casser_une_tolerance.html">Exercice 4 — Casser une tolérance</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ex05_ajouter_un_test.html">Exercice 5 — Ajouter un test</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Exercice 6 — Supprimer une protection</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#interet-de-la-question">Intérêt de la question</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#code">Code</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">HyHa_info_indus_tutorial</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Réponses aux exercices : tests C++ avec Google Test</a></li>
+      <li class="breadcrumb-item active">Exercice 6 — Supprimer une protection</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/c03_gtest_reponses/ex06_supprimer_une_protection.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="exercice-6-supprimer-une-protection">
+<span id="c03-gtest-ex06"></span><h1>Exercice 6 — Supprimer une protection<a class="headerlink" href="#exercice-6-supprimer-une-protection" title="Lien vers cette rubrique"></a></h1>
+<dl class="simple">
+<dt><strong>Énoncé</strong></dt><dd><p>Enlevez le <code class="docutils literal notranslate"><span class="pre">sim_-&gt;reset()</span></code> de <code class="docutils literal notranslate"><span class="pre">SetUp()</span></code> et relancez toute la suite, puis chaque test
+isolément avec <code class="docutils literal notranslate"><span class="pre">--gtest_filter</span></code>. Expliquez les différences observées.</p>
+</dd>
+</dl>
+<p><strong>Réponse</strong></p>
+<p><strong>Aucune différence n’apparaît</strong> : sans ce <code class="docutils literal notranslate"><span class="pre">reset()</span></code>, les 11 tests passent toujours, ensemble
+comme suite par suite. Trois raisons l’expliquent :</p>
+<ol class="arabic simple">
+<li><p>Chaque suite crée sa propre simulation, qui démarre en position <em>home</em>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">simulate()</span></code> appelle déjà <code class="docutils literal notranslate"><span class="pre">reset()</span></code> avant chaque mouvement.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">HomePenPositionMatchesCad</span></code>, le seul test qui exige que le robot soit en <em>home</em>, s’exécute en
+premier dans sa suite.</p></li>
+</ol>
+<p>La protection manque pourtant bien : c’est <strong>l’ordre des tests</strong> qui le cache. On le voit en le
+mélangeant avec <code class="docutils literal notranslate"><span class="pre">--gtest_shuffle</span></code>. Sur 10 lancements de <code class="docutils literal notranslate"><span class="pre">SimulationHarness</span></code> :</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 20.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Ordre d’exécution</p></th>
+<th class="head"><p>Lancements</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">HomePenPositionMatchesCad</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>En premier</p></td>
+<td><p>5</p></td>
+<td><p>Passe</p></td>
+</tr>
+<tr class="row-odd"><td><p>Après <code class="docutils literal notranslate"><span class="pre">SimulationTracksCommands</span></code></p></td>
+<td><p>5</p></td>
+<td><p><strong>Échoue</strong></p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">SimulationTracksCommands</span></code> laisse le robot en q1 = 120°, q4 = 50°. Sans <code class="docutils literal notranslate"><span class="pre">reset()</span></code>, le test
+suivant démarre dans cette position : le stylo est à 14,1 mm en x et 30,7 mm en y de l’endroit
+attendu. Le code testé n’a pas changé, seul l’ordre a changé.</p>
+<section id="interet-de-la-question">
+<h2>Intérêt de la question<a class="headerlink" href="#interet-de-la-question" title="Lien vers cette rubrique"></a></h2>
+<p>Un test doit donner le même résultat seul, en premier ou après n’importe quel autre. <code class="docutils literal notranslate"><span class="pre">SetUp()</span></code>
+le garantit en remettant la simulation dans un état connu avant chaque test, y compris pour ceux
+qu’on ajoutera plus tard.</p>
+<section id="preuves">
+<h3>Preuves<a class="headerlink" href="#preuves" title="Lien vers cette rubrique"></a></h3>
+<p>Dans le conteneur Docker, sans le <code class="docutils literal notranslate"><span class="pre">reset()</span></code> de <code class="docutils literal notranslate"><span class="pre">SetUp()</span></code>, on lance toute la suite, puis chaque
+suite séparément :</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">Sortie complète, dans l’ordre par défaut</span><a class="headerlink" href="#id1" title="Lien vers ce code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>root@docker-desktop:/ws# ./build/five_bars_kinematics/test_kinematics_cpp
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 11 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+[       OK ] SimulationHarness.HomePenPositionMatchesCad (0 ms)
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (15 ms)
+[----------] 2 tests from SimulationHarness (15 ms total)
+
+[----------] 4 tests from ForwardKinematics
+[ RUN      ] ForwardKinematics.HomeConfiguration
+[       OK ] ForwardKinematics.HomeConfiguration (0 ms)
+[ RUN      ] ForwardKinematics.MatchesMujocoSimulation
+[       OK ] ForwardKinematics.MatchesMujocoSimulation (136 ms)
+[ RUN      ] ForwardKinematics.PenOffsetIsTakenIntoAccount
+[       OK ] ForwardKinematics.PenOffsetIsTakenIntoAccount (0 ms)
+[ RUN      ] ForwardKinematics.UnassemblableConfigurationReturnsNullopt
+[       OK ] ForwardKinematics.UnassemblableConfigurationReturnsNullopt (0 ms)
+[----------] 4 tests from ForwardKinematics (136 ms total)
+
+[----------] 5 tests from InverseKinematics
+[ RUN      ] InverseKinematics.MatchesMujocoSimulation
+[       OK ] InverseKinematics.MatchesMujocoSimulation (225 ms)
+[ RUN      ] InverseKinematics.ReachesTargetsInSimulation
+[       OK ] InverseKinematics.ReachesTargetsInSimulation (146 ms)
+[ RUN      ] InverseKinematics.InverseOfForwardIsIdentity
+[       OK ] InverseKinematics.InverseOfForwardIsIdentity (0 ms)
+[ RUN      ] InverseKinematics.UnreachablePointReturnsNullopt
+[       OK ] InverseKinematics.UnreachablePointReturnsNullopt (0 ms)
+[ RUN      ] InverseKinematics.AcceptedPointsRespectJointLimits
+[       OK ] InverseKinematics.AcceptedPointsRespectJointLimits (27 ms)
+[----------] 5 tests from InverseKinematics (399 ms total)
+
+[----------] Global test environment tear-down
+[==========] 11 tests from 3 test suites ran. (4171 ms total)
+[  PASSED  ] 11 tests.
+root@docker-desktop:/ws# ./build/five_bars_kinematics/test_kinematics_cpp --gtest_filter='SimulationHarness.*'
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+Note: Google Test filter = SimulationHarness.*
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+[       OK ] SimulationHarness.HomePenPositionMatchesCad (0 ms)
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (11 ms)
+[----------] 2 tests from SimulationHarness (12 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (940 ms total)
+[  PASSED  ] 2 tests.
+root@docker-desktop:/ws# ./build/five_bars_kinematics/test_kinematics_cpp --gtest_filter='ForwardKinematics.*'
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+Note: Google Test filter = ForwardKinematics.*
+[==========] Running 4 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 4 tests from ForwardKinematics
+[ RUN      ] ForwardKinematics.HomeConfiguration
+[       OK ] ForwardKinematics.HomeConfiguration (0 ms)
+[ RUN      ] ForwardKinematics.MatchesMujocoSimulation
+[       OK ] ForwardKinematics.MatchesMujocoSimulation (170 ms)
+[ RUN      ] ForwardKinematics.PenOffsetIsTakenIntoAccount
+[       OK ] ForwardKinematics.PenOffsetIsTakenIntoAccount (0 ms)
+[ RUN      ] ForwardKinematics.UnassemblableConfigurationReturnsNullopt
+[       OK ] ForwardKinematics.UnassemblableConfigurationReturnsNullopt (0 ms)
+[----------] 4 tests from ForwardKinematics (171 ms total)
+
+[----------] Global test environment tear-down
+[==========] 4 tests from 1 test suite ran. (1139 ms total)
+[  PASSED  ] 4 tests.
+root@docker-desktop:/ws# ./build/five_bars_kinematics/test_kinematics_cpp --gtest_filter='InverseKinematics.*'
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+Note: Google Test filter = InverseKinematics.*
+[==========] Running 5 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 5 tests from InverseKinematics
+[ RUN      ] InverseKinematics.MatchesMujocoSimulation
+[       OK ] InverseKinematics.MatchesMujocoSimulation (112 ms)
+[ RUN      ] InverseKinematics.ReachesTargetsInSimulation
+[       OK ] InverseKinematics.ReachesTargetsInSimulation (84 ms)
+[ RUN      ] InverseKinematics.InverseOfForwardIsIdentity
+[       OK ] InverseKinematics.InverseOfForwardIsIdentity (0 ms)
+[ RUN      ] InverseKinematics.UnreachablePointReturnsNullopt
+[       OK ] InverseKinematics.UnreachablePointReturnsNullopt (0 ms)
+[ RUN      ] InverseKinematics.AcceptedPointsRespectJointLimits
+[       OK ] InverseKinematics.AcceptedPointsRespectJointLimits (14 ms)
+[----------] 5 tests from InverseKinematics (211 ms total)
+
+[----------] Global test environment tear-down
+[==========] 5 tests from 1 test suite ran. (1027 ms total)
+[  PASSED  ] 5 tests.
+</pre></div>
+</div>
+</div>
+<p>On mélange ensuite l’ordre des tests, 10 fois de suite :</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">Sortie complète avec <code class="docutils literal notranslate"><span class="pre">--gtest_shuffle</span> <span class="pre">--gtest_repeat=10</span></code></span><a class="headerlink" href="#id2" title="Lien vers ce code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>root@docker-desktop:/ws# ./build/five_bars_kinematics/test_kinematics_cpp --gtest_filter='SimulationHarness.*' --gtest_shuffle --gtest_repeat=10
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+
+Repeating all tests (iteration 1) . . .
+
+Note: Google Test filter = SimulationHarness.*
+Note: Randomizing tests' orders with a seed of 54000 .
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+[       OK ] SimulationHarness.HomePenPositionMatchesCad (0 ms)
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (9 ms)
+[----------] 2 tests from SimulationHarness (9 ms total)
+
+[==========] 2 tests from 1 test suite ran. (767 ms total)
+[  PASSED  ] 2 tests.
+
+Repeating all tests (iteration 2) . . .
+
+Note: Google Test filter = SimulationHarness.*
+Note: Randomizing tests' orders with a seed of 54001 .
+[==========] Running 2 tests from 1 test suite.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (8 ms)
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:95: Failure
+The difference between pen.x and 0.07345 is 0.014066840433503119, which exceeds 1e-3, where
+pen.x evaluates to 0.059383159566496882,
+0.07345 evaluates to 0.073450000000000001, and
+1e-3 evaluates to 0.001.
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:96: Failure
+The difference between pen.y and 0.20220 is 0.030717245613844035, which exceeds 1e-3, where
+pen.y evaluates to 0.17148275438615596,
+0.20220 evaluates to 0.20219999999999999, and
+1e-3 evaluates to 0.001.
+
+[  FAILED  ] SimulationHarness.HomePenPositionMatchesCad (0 ms)
+[----------] 2 tests from SimulationHarness (8 ms total)
+
+[==========] 2 tests from 1 test suite ran. (359 ms total)
+[  PASSED  ] 1 test.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] SimulationHarness.HomePenPositionMatchesCad
+
+ 1 FAILED TEST
+
+Repeating all tests (iteration 3) . . .
+
+Note: Google Test filter = SimulationHarness.*
+Note: Randomizing tests' orders with a seed of 54002 .
+[==========] Running 2 tests from 1 test suite.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+[       OK ] SimulationHarness.HomePenPositionMatchesCad (0 ms)
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (8 ms)
+[----------] 2 tests from SimulationHarness (9 ms total)
+
+[==========] 2 tests from 1 test suite ran. (243 ms total)
+[  PASSED  ] 2 tests.
+
+Repeating all tests (iteration 4) . . .
+
+Note: Google Test filter = SimulationHarness.*
+Note: Randomizing tests' orders with a seed of 54003 .
+[==========] Running 2 tests from 1 test suite.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (10 ms)
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:95: Failure
+The difference between pen.x and 0.07345 is 0.014066840433503119, which exceeds 1e-3, where
+pen.x evaluates to 0.059383159566496882,
+0.07345 evaluates to 0.073450000000000001, and
+1e-3 evaluates to 0.001.
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:96: Failure
+The difference between pen.y and 0.20220 is 0.030717245613844035, which exceeds 1e-3, where
+pen.y evaluates to 0.17148275438615596,
+0.20220 evaluates to 0.20219999999999999, and
+1e-3 evaluates to 0.001.
+
+[  FAILED  ] SimulationHarness.HomePenPositionMatchesCad (0 ms)
+[----------] 2 tests from SimulationHarness (11 ms total)
+
+[==========] 2 tests from 1 test suite ran. (173 ms total)
+[  PASSED  ] 1 test.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] SimulationHarness.HomePenPositionMatchesCad
+
+ 1 FAILED TEST
+
+Repeating all tests (iteration 5) . . .
+
+Note: Google Test filter = SimulationHarness.*
+Note: Randomizing tests' orders with a seed of 54004 .
+[==========] Running 2 tests from 1 test suite.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+[       OK ] SimulationHarness.HomePenPositionMatchesCad (0 ms)
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (9 ms)
+[----------] 2 tests from SimulationHarness (9 ms total)
+
+[==========] 2 tests from 1 test suite ran. (147 ms total)
+[  PASSED  ] 2 tests.
+
+Repeating all tests (iteration 6) . . .
+
+Note: Google Test filter = SimulationHarness.*
+Note: Randomizing tests' orders with a seed of 54005 .
+[==========] Running 2 tests from 1 test suite.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (10 ms)
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:95: Failure
+The difference between pen.x and 0.07345 is 0.014066840433503119, which exceeds 1e-3, where
+pen.x evaluates to 0.059383159566496882,
+0.07345 evaluates to 0.073450000000000001, and
+1e-3 evaluates to 0.001.
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:96: Failure
+The difference between pen.y and 0.20220 is 0.030717245613844035, which exceeds 1e-3, where
+pen.y evaluates to 0.17148275438615596,
+0.20220 evaluates to 0.20219999999999999, and
+1e-3 evaluates to 0.001.
+
+[  FAILED  ] SimulationHarness.HomePenPositionMatchesCad (0 ms)
+[----------] 2 tests from SimulationHarness (10 ms total)
+
+[==========] 2 tests from 1 test suite ran. (154 ms total)
+[  PASSED  ] 1 test.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] SimulationHarness.HomePenPositionMatchesCad
+
+ 1 FAILED TEST
+
+Repeating all tests (iteration 7) . . .
+
+Note: Google Test filter = SimulationHarness.*
+Note: Randomizing tests' orders with a seed of 54006 .
+[==========] Running 2 tests from 1 test suite.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+[       OK ] SimulationHarness.HomePenPositionMatchesCad (0 ms)
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (8 ms)
+[----------] 2 tests from SimulationHarness (8 ms total)
+
+[==========] 2 tests from 1 test suite ran. (144 ms total)
+[  PASSED  ] 2 tests.
+
+Repeating all tests (iteration 8) . . .
+
+Note: Google Test filter = SimulationHarness.*
+Note: Randomizing tests' orders with a seed of 54007 .
+[==========] Running 2 tests from 1 test suite.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (10 ms)
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:95: Failure
+The difference between pen.x and 0.07345 is 0.014066840433503119, which exceeds 1e-3, where
+pen.x evaluates to 0.059383159566496882,
+0.07345 evaluates to 0.073450000000000001, and
+1e-3 evaluates to 0.001.
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:96: Failure
+The difference between pen.y and 0.20220 is 0.030717245613844035, which exceeds 1e-3, where
+pen.y evaluates to 0.17148275438615596,
+0.20220 evaluates to 0.20219999999999999, and
+1e-3 evaluates to 0.001.
+
+[  FAILED  ] SimulationHarness.HomePenPositionMatchesCad (0 ms)
+[----------] 2 tests from SimulationHarness (11 ms total)
+
+[==========] 2 tests from 1 test suite ran. (140 ms total)
+[  PASSED  ] 1 test.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] SimulationHarness.HomePenPositionMatchesCad
+
+ 1 FAILED TEST
+
+Repeating all tests (iteration 9) . . .
+
+Note: Google Test filter = SimulationHarness.*
+Note: Randomizing tests' orders with a seed of 54008 .
+[==========] Running 2 tests from 1 test suite.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+[       OK ] SimulationHarness.HomePenPositionMatchesCad (0 ms)
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (9 ms)
+[----------] 2 tests from SimulationHarness (10 ms total)
+
+[==========] 2 tests from 1 test suite ran. (138 ms total)
+[  PASSED  ] 2 tests.
+
+Repeating all tests (iteration 10) . . .
+
+Note: Google Test filter = SimulationHarness.*
+Note: Randomizing tests' orders with a seed of 54009 .
+[==========] Running 2 tests from 1 test suite.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (9 ms)
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:95: Failure
+The difference between pen.x and 0.07345 is 0.014066840433503119, which exceeds 1e-3, where
+pen.x evaluates to 0.059383159566496882,
+0.07345 evaluates to 0.073450000000000001, and
+1e-3 evaluates to 0.001.
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:96: Failure
+The difference between pen.y and 0.20220 is 0.030717245613844035, which exceeds 1e-3, where
+pen.y evaluates to 0.17148275438615596,
+0.20220 evaluates to 0.20219999999999999, and
+1e-3 evaluates to 0.001.
+
+[  FAILED  ] SimulationHarness.HomePenPositionMatchesCad (0 ms)
+[----------] 2 tests from SimulationHarness (9 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (131 ms total)
+[  PASSED  ] 1 test.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] SimulationHarness.HomePenPositionMatchesCad
+
+ 1 FAILED TEST
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="code">
+<h2>Code<a class="headerlink" href="#code" title="Lien vers cette rubrique"></a></h2>
+<p>La ligne retirée pour l’exercice, puis remise ensuite, est le <code class="docutils literal notranslate"><span class="pre">sim_-&gt;reset()</span></code> de <code class="docutils literal notranslate"><span class="pre">SetUp()</span></code>.
+<code class="docutils literal notranslate"><span class="pre">simulate()</span></code> en contient un second, qui masque son absence
+(<a class="reference external" href="https://github.com/yguel/informatique_industrielle_avec_ROS2/blob/23421c32fa2c30591ff2855b436d08403e44901e/mujoco/five_bars_ws/src/five_bars_kinematics/test/test_kinematics.cpp#L61-L81">test_kinematics.cpp, lignes 61 à 81</a>) :</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">test/test_kinematics.cpp</span><a class="headerlink" href="#id3" title="Lien vers ce code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// Une simulation partagée par toute la suite (chargement du MJCF une seule fois).</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MujocoFixture</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="o">::</span><span class="n">testing</span><span class="o">::</span><span class="n">Test</span>
+<span class="p">{</span>
+<span class="k">protected</span><span class="o">:</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">SetUpTestSuite</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="n">sim_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">MujocoFiveBars</span><span class="o">&gt;</span><span class="p">();}</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">TearDownTestSuite</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="n">sim_</span><span class="p">.</span><span class="n">reset</span><span class="p">();}</span>
+
+<span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="n">SetUp</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="n">sim_</span><span class="o">-&gt;</span><span class="n">reset</span><span class="p">();</span>
+<span class="w">    </span><span class="n">geometry_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sim_</span><span class="o">-&gt;</span><span class="n">geometry</span><span class="p">();</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="c1">/// Asservit (q1, q4) depuis 'home' ; renvoie les angles mesurés et la position du stylo.</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="n">JointAngles</span><span class="p">,</span><span class="w"> </span><span class="n">PenPosition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">simulate</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">q1</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">q4</span><span class="p">)</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="n">sim_</span><span class="o">-&gt;</span><span class="n">reset</span><span class="p">();</span>
+<span class="w">    </span><span class="n">EXPECT_TRUE</span><span class="p">(</span><span class="n">sim_</span><span class="o">-&gt;</span><span class="n">settle</span><span class="p">(</span><span class="n">q1</span><span class="p">,</span><span class="w"> </span><span class="n">q4</span><span class="p">))</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"la simulation n'a pas convergé"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">EXPECT_LT</span><span class="p">(</span><span class="n">sim_</span><span class="o">-&gt;</span><span class="n">closureError</span><span class="p">(),</span><span class="w"> </span><span class="mf">1e-6</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"chaîne non fermée dans la simulation"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="n">sim_</span><span class="o">-&gt;</span><span class="n">measuredAngles</span><span class="p">(),</span><span class="w"> </span><span class="n">sim_</span><span class="o">-&gt;</span><span class="n">penPosition</span><span class="p">()};</span>
+<span class="w">  </span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<section id="a-retenir">
+<h3>À retenir<a class="headerlink" href="#a-retenir" title="Lien vers cette rubrique"></a></h3>
+<ul class="simple">
+<li><p>Un test doit passer <strong>seul et dans n’importe quel ordre</strong>.</p></li>
+<li><p>L’ordre par défaut peut cacher une dépendance entre tests : <code class="docutils literal notranslate"><span class="pre">--gtest_shuffle</span></code> la révèle.</p></li>
+<li><p>Pour rejouer un échec, relancer avec <code class="docutils literal notranslate"><span class="pre">--gtest_shuffle</span> <span class="pre">--gtest_random_seed=N</span></code>, où <code class="docutils literal notranslate"><span class="pre">N</span></code> est la
+graine affichée.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="ex05_ajouter_un_test.html" class="btn btn-neutral float-left" title="Exercice 5 — Ajouter un test" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yohann Holler.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
