@@ -1,0 +1,93 @@
+root@docker-desktop:/ws# ./build/five_bars_kinematics/test_kinematics_cpp
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 11 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+[       OK ] SimulationHarness.HomePenPositionMatchesCad (0 ms)
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (15 ms)
+[----------] 2 tests from SimulationHarness (15 ms total)
+
+[----------] 4 tests from ForwardKinematics
+[ RUN      ] ForwardKinematics.HomeConfiguration
+[       OK ] ForwardKinematics.HomeConfiguration (0 ms)
+[ RUN      ] ForwardKinematics.MatchesMujocoSimulation
+[       OK ] ForwardKinematics.MatchesMujocoSimulation (136 ms)
+[ RUN      ] ForwardKinematics.PenOffsetIsTakenIntoAccount
+[       OK ] ForwardKinematics.PenOffsetIsTakenIntoAccount (0 ms)
+[ RUN      ] ForwardKinematics.UnassemblableConfigurationReturnsNullopt
+[       OK ] ForwardKinematics.UnassemblableConfigurationReturnsNullopt (0 ms)
+[----------] 4 tests from ForwardKinematics (136 ms total)
+
+[----------] 5 tests from InverseKinematics
+[ RUN      ] InverseKinematics.MatchesMujocoSimulation
+[       OK ] InverseKinematics.MatchesMujocoSimulation (225 ms)
+[ RUN      ] InverseKinematics.ReachesTargetsInSimulation
+[       OK ] InverseKinematics.ReachesTargetsInSimulation (146 ms)
+[ RUN      ] InverseKinematics.InverseOfForwardIsIdentity
+[       OK ] InverseKinematics.InverseOfForwardIsIdentity (0 ms)
+[ RUN      ] InverseKinematics.UnreachablePointReturnsNullopt
+[       OK ] InverseKinematics.UnreachablePointReturnsNullopt (0 ms)
+[ RUN      ] InverseKinematics.AcceptedPointsRespectJointLimits
+[       OK ] InverseKinematics.AcceptedPointsRespectJointLimits (27 ms)
+[----------] 5 tests from InverseKinematics (399 ms total)
+
+[----------] Global test environment tear-down
+[==========] 11 tests from 3 test suites ran. (4171 ms total)
+[  PASSED  ] 11 tests.
+root@docker-desktop:/ws# ./build/five_bars_kinematics/test_kinematics_cpp --gtest_filter='SimulationHarness.*'
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+Note: Google Test filter = SimulationHarness.*
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from SimulationHarness
+[ RUN      ] SimulationHarness.HomePenPositionMatchesCad
+[       OK ] SimulationHarness.HomePenPositionMatchesCad (0 ms)
+[ RUN      ] SimulationHarness.SimulationTracksCommands
+[       OK ] SimulationHarness.SimulationTracksCommands (11 ms)
+[----------] 2 tests from SimulationHarness (12 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (940 ms total)
+[  PASSED  ] 2 tests.
+root@docker-desktop:/ws# ./build/five_bars_kinematics/test_kinematics_cpp --gtest_filter='ForwardKinematics.*'
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+Note: Google Test filter = ForwardKinematics.*
+[==========] Running 4 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 4 tests from ForwardKinematics
+[ RUN      ] ForwardKinematics.HomeConfiguration
+[       OK ] ForwardKinematics.HomeConfiguration (0 ms)
+[ RUN      ] ForwardKinematics.MatchesMujocoSimulation
+[       OK ] ForwardKinematics.MatchesMujocoSimulation (170 ms)
+[ RUN      ] ForwardKinematics.PenOffsetIsTakenIntoAccount
+[       OK ] ForwardKinematics.PenOffsetIsTakenIntoAccount (0 ms)
+[ RUN      ] ForwardKinematics.UnassemblableConfigurationReturnsNullopt
+[       OK ] ForwardKinematics.UnassemblableConfigurationReturnsNullopt (0 ms)
+[----------] 4 tests from ForwardKinematics (171 ms total)
+
+[----------] Global test environment tear-down
+[==========] 4 tests from 1 test suite ran. (1139 ms total)
+[  PASSED  ] 4 tests.
+root@docker-desktop:/ws# ./build/five_bars_kinematics/test_kinematics_cpp --gtest_filter='InverseKinematics.*'
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+Note: Google Test filter = InverseKinematics.*
+[==========] Running 5 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 5 tests from InverseKinematics
+[ RUN      ] InverseKinematics.MatchesMujocoSimulation
+[       OK ] InverseKinematics.MatchesMujocoSimulation (112 ms)
+[ RUN      ] InverseKinematics.ReachesTargetsInSimulation
+[       OK ] InverseKinematics.ReachesTargetsInSimulation (84 ms)
+[ RUN      ] InverseKinematics.InverseOfForwardIsIdentity
+[       OK ] InverseKinematics.InverseOfForwardIsIdentity (0 ms)
+[ RUN      ] InverseKinematics.UnreachablePointReturnsNullopt
+[       OK ] InverseKinematics.UnreachablePointReturnsNullopt (0 ms)
+[ RUN      ] InverseKinematics.AcceptedPointsRespectJointLimits
+[       OK ] InverseKinematics.AcceptedPointsRespectJointLimits (14 ms)
+[----------] 5 tests from InverseKinematics (211 ms total)
+
+[----------] Global test environment tear-down
+[==========] 5 tests from 1 test suite ran. (1027 ms total)
+[  PASSED  ] 5 tests.
