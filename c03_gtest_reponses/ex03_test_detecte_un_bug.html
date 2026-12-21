@@ -1,0 +1,568 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercice 3 — Vérifier qu’un test détecte un bug &mdash; Documentation HyHa_info_indus_tutorial 6/11</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2f145f6b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=9fa13950"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=30646c52"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="prev" title="Exercice 2 — Isoler un test" href="ex02_isoler_un_test.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            HyHa_info_indus_tutorial
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Réponses aux exercices : tests C++ avec Google Test</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#interet">Intérêt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#les-questions">Les questions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#le-code-concerne">Le code concerné</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#organisation-des-reponses">Organisation des réponses</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ex01_etat_initial.html">Exercice 1 — Prendre la mesure de l’état initial</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ex02_isoler_un_test.html">Exercice 2 — Isoler un test</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Exercice 3 — Vérifier qu’un test détecte un bug</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#interet-de-la-question">Intérêt de la question</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#code">Code</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">HyHa_info_indus_tutorial</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Réponses aux exercices : tests C++ avec Google Test</a></li>
+      <li class="breadcrumb-item active">Exercice 3 — Vérifier qu’un test détecte un bug</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/c03_gtest_reponses/ex03_test_detecte_un_bug.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="exercice-3-verifier-qu-un-test-detecte-un-bug">
+<span id="c03-gtest-ex03"></span><h1>Exercice 3 — Vérifier qu’un test détecte un bug<a class="headerlink" href="#exercice-3-verifier-qu-un-test-detecte-un-bug" title="Lien vers cette rubrique"></a></h1>
+<dl>
+<dt><strong>Énoncé</strong></dt><dd><p>Implémentez le modèle direct en plaçant volontairement la pointe du stylo en <code class="docutils literal notranslate"><span class="pre">A3</span></code>.
+Retrouvez-vous les écarts de 26,4 mm et de 1,1·10<sup>-12</sup> m montrés plus haut ?
+Lesquels des 4 tests de <code class="docutils literal notranslate"><span class="pre">ForwardKinematics</span></code> détectent le bug, et lequel passe malgré lui ?</p>
+</dd>
+<dt><strong>Réponse</strong></dt><dd><p>Le MGD calcule correctement la position de <code class="docutils literal notranslate"><span class="pre">A3</span></code>, puis la renvoie telle quelle : le décalage
+entre <code class="docutils literal notranslate"><span class="pre">A3</span></code> et la pointe du stylo est volontairement oublié.</p>
+<p>On retrouve bien les deux écarts : 26,38 mm en x pour <code class="docutils literal notranslate"><span class="pre">HomeConfiguration</span></code>, et
+1,13·10<sup>-12</sup> m entre le point calculé et <code class="docutils literal notranslate"><span class="pre">A3</span></code> pour <code class="docutils literal notranslate"><span class="pre">PenOffsetIsTakenIntoAccount</span></code>.</p>
+</dd>
+</dl>
+<p>3 tests sur 4 détectent le bug :</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 12.0%" />
+<col style="width: 48.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Test</p></th>
+<th class="head"><p>Résultat</p></th>
+<th class="head"><p>Ce qu’il dit du bug</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HomeConfiguration</span></code></p></td>
+<td><p>Échoue</p></td>
+<td><p>La position est fausse en <em>home</em> : 26,38 mm en x et 1,00 mm en y.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MatchesMujocoSimulation</span></code></p></td>
+<td><p>Échoue</p></td>
+<td><p>La position est fausse dans les 16 configurations testées.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PenOffsetIsTakenIntoAccount</span></code></p></td>
+<td><p>Échoue</p></td>
+<td><p>Le point calculé est confondu avec <code class="docutils literal notranslate"><span class="pre">A3</span></code> : le décalage du stylo est oublié.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UnassemblableConfigurationReturnsNullopt</span></code></p></td>
+<td><p><strong>Passe</strong></p></td>
+<td><p>Rien : il vérifie qu’une solution existe ou non, jamais sa valeur.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Les deux premiers tests disent seulement que le résultat est faux. Seul
+<code class="docutils literal notranslate"><span class="pre">PenOffsetIsTakenIntoAccount</span></code> en donne la <strong>cause</strong>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">UnassemblableConfigurationReturnsNullopt</span></code> passe malgré le bug, parce que la fermeture de la
+chaîne est correctement calculée. L’erreur porte sur la dernière étape, de <code class="docutils literal notranslate"><span class="pre">A3</span></code> au stylo, qui
+ne change rien à l’existence d’une solution.</p>
+<section id="interet-de-la-question">
+<h2>Intérêt de la question<a class="headerlink" href="#interet-de-la-question" title="Lien vers cette rubrique"></a></h2>
+<p>Casser volontairement le code pour savoir ce que chaque test est capable de voir. Un test ne
+détecte que les bugs qui touchent la propriété qu’il vérifie : c’est pourquoi on en combine
+plusieurs.</p>
+<section id="preuves">
+<h3>Preuves<a class="headerlink" href="#preuves" title="Lien vers cette rubrique"></a></h3>
+<p>Dans le conteneur Docker, on recompile avec le MGD faux, puis on lance les 4 tests
+<code class="docutils literal notranslate"><span class="pre">ForwardKinematics</span></code> :</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">Sortie complète de la compilation et de <code class="docutils literal notranslate"><span class="pre">test_kinematics_cpp</span> <span class="pre">--gtest_filter='ForwardKinematics.*'</span></code></span><a class="headerlink" href="#id1" title="Lien vers ce code"></a></div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>root@docker-desktop:/ws# colcon build --packages-select five_bars_kinematics --symlink-install &amp;&amp; source install/setup.bash
+Starting &gt;&gt;&gt; five_bars_kinematics
+Finished &lt;&lt;&lt; five_bars_kinematics [3.94s]
+
+Summary: 1 package finished [4.21s]
+root@docker-desktop:/ws# ./build/five_bars_kinematics/test_kinematics_cpp --gtest_filter='ForwardKinematics.*'
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+Note: Google Test filter = ForwardKinematics.*
+[==========] Running 4 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 4 tests from ForwardKinematics
+[ RUN      ] ForwardKinematics.HomeConfiguration
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:115: Failure
+The difference between p-&gt;x and pen.x is 0.026381683914824094, which exceeds kPosTol, where
+p-&gt;x evaluates to 0.099826288561126283,
+pen.x evaluates to 0.073444604646302189, and
+kPosTol evaluates to 0.0001.
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:116: Failure
+The difference between p-&gt;y and pen.y is 0.0010033712176293341, which exceeds kPosTol, where
+p-&gt;y evaluates to 0.20117638933642057,
+pen.y evaluates to 0.2021797605540499, and
+kPosTol evaluates to 0.0001.
+
+[  FAILED  ] ForwardKinematics.HomeConfiguration (3 ms)
+[ RUN      ] ForwardKinematics.MatchesMujocoSimulation
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p-&gt;x and pen.x is 0.024020288279666027, which exceeds kPosTol, where
+p-&gt;x evaluates to 0.13839263209685471,
+pen.x evaluates to 0.11437234381718868, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=90° q4=20°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p-&gt;y and pen.y is 0.010955626452252759, which exceeds kPosTol, where
+p-&gt;y evaluates to 0.15413824506451984,
+pen.y evaluates to 0.1650938715167726, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=90° q4=20°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p-&gt;x and pen.x is 0.025562033004820767, which exceeds kPosTol, where
+p-&gt;x evaluates to 0.12335385687675235,
+pen.x evaluates to 0.097791823871931582, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=90° q4=40°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p-&gt;y and pen.y is 0.0066017019517779496, which exceeds kPosTol, where
+p-&gt;y evaluates to 0.17712273674895573,
+pen.y evaluates to 0.18372443870073368, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=90° q4=40°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p-&gt;x and pen.x is 0.026307805367207684, which exceeds kPosTol, where
+p-&gt;x evaluates to 0.10528402230025115,
+pen.x evaluates to 0.078976216933043464, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=90° q4=60°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p-&gt;y and pen.y is 0.0022134535823013224, which exceeds kPosTol, where
+p-&gt;y evaluates to 0.19646576599274784,
+pen.y evaluates to 0.19867921957504917, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=90° q4=60°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p-&gt;x and pen.x is 0.02635663732080136, which exceeds kPosTol, where
+p-&gt;x evaluates to 0.087772939388135199,
+pen.x evaluates to 0.061416302067333839, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=90° q4=80°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p-&gt;y and pen.y is 0.0015256700625787545, which exceeds kPosTol, where
+p-&gt;y evaluates to 0.21017262043597712,
+pen.y evaluates to 0.20864695037339837, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=90° q4=80°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p-&gt;x and pen.x is 0.023105619209648598, which exceeds kPosTol, where
+p-&gt;x evaluates to 0.11632766045122117,
+pen.x evaluates to 0.093222041241572573, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=110° q4=20°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p-&gt;y and pen.y is 0.012772249642812095, which exceeds kPosTol, where
+p-&gt;y evaluates to 0.13843987943487751,
+pen.y evaluates to 0.15121212907768961, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=110° q4=20°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p-&gt;x and pen.x is 0.024982522639061908, which exceeds kPosTol, where
+p-&gt;x evaluates to 0.10305628167024976,
+pen.x evaluates to 0.07807375903118785, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=110° q4=40°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p-&gt;y and pen.y is 0.0085366013488107351, which exceeds kPosTol, where
+p-&gt;y evaluates to 0.16258349366943198,
+pen.y evaluates to 0.17112009501824271, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=110° q4=40°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p-&gt;x and pen.x is 0.026075043204167939, which exceeds kPosTol, where
+p-&gt;x evaluates to 0.086169479193319437,
+pen.x evaluates to 0.060094435989151498, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=110° q4=60°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p-&gt;y and pen.y is 0.0041342619535261194, which exceeds kPosTol, where
+p-&gt;y evaluates to 0.18361752073437365,
+pen.y evaluates to 0.18775178268789977, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=110° q4=60°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p-&gt;x and pen.x is 0.026399780554258859, which exceeds kPosTol, where
+p-&gt;x evaluates to 0.068858024921523722,
+pen.x evaluates to 0.042458244367264864, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=110° q4=80°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p-&gt;y and pen.y is 0.00022712702754745795, which exceeds kPosTol, where
+p-&gt;y evaluates to 0.19923499846373299,
+pen.y evaluates to 0.19946212549128045, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=110° q4=80°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p-&gt;x and pen.x is 0.022360106347661377, which exceeds kPosTol, where
+p-&gt;x evaluates to 0.095560060318163567,
+pen.x evaluates to 0.073199953970502191, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=130° q4=20°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p-&gt;y and pen.y is 0.014036582351932614, which exceeds kPosTol, where
+p-&gt;y evaluates to 0.11646486930691335,
+pen.y evaluates to 0.13050145165884597, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=130° q4=20°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p-&gt;x and pen.x is 0.024520760137754227, which exceeds kPosTol, where
+p-&gt;x evaluates to 0.083232589728121892,
+pen.x evaluates to 0.058711829590367665, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=130° q4=40°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p-&gt;y and pen.y is 0.0097842895637793303, which exceeds kPosTol, where
+p-&gt;y evaluates to 0.14201068714090292,
+pen.y evaluates to 0.15179497670468226, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=130° q4=40°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p-&gt;x and pen.x is 0.025878913936783265, which exceeds kPosTol, where
+p-&gt;x evaluates to 0.066552200260759045,
+pen.x evaluates to 0.04067328632397578, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=130° q4=60°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p-&gt;y and pen.y is 0.0052231995417036936, which exceeds kPosTol, where
+p-&gt;y evaluates to 0.16487337180596123,
+pen.y evaluates to 0.17009657134766493, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=130° q4=60°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p-&gt;x and pen.x is 0.026381363792054448, which exceeds kPosTol, where
+p-&gt;x evaluates to 0.048441748810794626,
+pen.x evaluates to 0.022060385018740178, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=130° q4=80°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p-&gt;y and pen.y is 0.0010117531670098823, which exceeds kPosTol, where
+p-&gt;y evaluates to 0.1824282218294534,
+pen.y evaluates to 0.18343997499646328, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=130° q4=80°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p-&gt;x and pen.x is 0.02187351486483835, which exceeds kPosTol, where
+p-&gt;x evaluates to 0.079480072862315107,
+pen.x evaluates to 0.057606557997476757, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=150° q4=20°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p-&gt;y and pen.y is 0.014783414607496922, which exceeds kPosTol, where
+p-&gt;y evaluates to 0.090188007191680061,
+pen.y evaluates to 0.10497142179917698, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=150° q4=20°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p-&gt;x and pen.x is 0.024262980314423213, which exceeds kPosTol, where
+p-&gt;x evaluates to 0.067390599111534361,
+pen.x evaluates to 0.043127618797111147, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=150° q4=40°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p-&gt;y and pen.y is 0.01040710268346412, which exceeds kPosTol, where
+p-&gt;y evaluates to 0.11726313364916291,
+pen.y evaluates to 0.12767023633262703, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=150° q4=40°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p-&gt;x and pen.x is 0.02580163946243251, which exceeds kPosTol, where
+p-&gt;x evaluates to 0.050161292941604943,
+pen.x evaluates to 0.024359653479172433, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=150° q4=60°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p-&gt;y and pen.y is 0.0055924414213423812, which exceeds kPosTol, where
+p-&gt;y evaluates to 0.14189353293582072,
+pen.y evaluates to 0.1474859743571631, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=150° q4=60°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:126: Failure
+The difference between p-&gt;x and pen.x is 0.026381224403812499, which exceeds kPosTol, where
+p-&gt;x evaluates to 0.030599384449999094,
+pen.x evaluates to 0.0042181600461865948, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=150° q4=80°
+
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:127: Failure
+The difference between p-&gt;y and pen.y is 0.0010153811872432306, which exceeds kPosTol, where
+p-&gt;y evaluates to 0.16113093158795733,
+pen.y evaluates to 0.16214631277520056, and
+kPosTol evaluates to 0.0001.
+Google Test trace:
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:122: q1=150° q4=80°
+
+[  FAILED  ] ForwardKinematics.MatchesMujocoSimulation (162 ms)
+[ RUN      ] ForwardKinematics.PenOffsetIsTakenIntoAccount
+/ws/src/five_bars_kinematics/test/test_kinematics.cpp:137: Failure
+The difference between std::hypot(p-&gt;x - a3[0], p-&gt;y - a3[1]) and std::hypot(geometry_.pen_dx, geometry_.pen_dy) is 0.026400757563753912, which exceeds kPosTol, where
+std::hypot(p-&gt;x - a3[0], p-&gt;y - a3[1]) evaluates to 1.1342688738841454e-12,
+std::hypot(geometry_.pen_dx, geometry_.pen_dy) evaluates to 0.026400757564888182, and
+kPosTol evaluates to 0.0001.
+
+[  FAILED  ] ForwardKinematics.PenOffsetIsTakenIntoAccount (2 ms)
+[ RUN      ] ForwardKinematics.UnassemblableConfigurationReturnsNullopt
+[       OK ] ForwardKinematics.UnassemblableConfigurationReturnsNullopt (2 ms)
+[----------] 4 tests from ForwardKinematics (171 ms total)
+
+[----------] Global test environment tear-down
+[==========] 4 tests from 1 test suite ran. (1260 ms total)
+[  PASSED  ] 1 test.
+[  FAILED  ] 3 tests, listed below:
+[  FAILED  ] ForwardKinematics.HomeConfiguration
+[  FAILED  ] ForwardKinematics.MatchesMujocoSimulation
+[  FAILED  ] ForwardKinematics.PenOffsetIsTakenIntoAccount
+
+ 3 FAILED TESTS
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="code">
+<h2>Code<a class="headerlink" href="#code" title="Lien vers cette rubrique"></a></h2>
+<p>Le MGD volontairement faux :</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">src/kinematics.cpp, modifié pour l’exercice</span><a class="headerlink" href="#id2" title="Lien vers ce code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// EXERCICE 3 (p03s02) : modèle direct VOLONTAIREMENT FAUX.</span>
+<span class="c1">// La fermeture de la chaîne en A3 et le mode d'assemblage sont corrects, mais la</span>
+<span class="c1">// fonction renvoie A3 au lieu de la pointe du stylo (décalage pen_dx, pen_dy oublié).</span>
+<span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">PenPosition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">forwardKinematics</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">JointAngles</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Geometry</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">geometry</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="c1">// Extrémités des bras moteurs.</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">a2x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cos</span><span class="p">(</span><span class="n">q</span><span class="p">.</span><span class="n">q1</span><span class="p">);</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">a2y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">sin</span><span class="p">(</span><span class="n">q</span><span class="p">.</span><span class="n">q1</span><span class="p">);</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">a4x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cos</span><span class="p">(</span><span class="n">q</span><span class="p">.</span><span class="n">q4</span><span class="p">);</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">a4y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">sin</span><span class="p">(</span><span class="n">q</span><span class="p">.</span><span class="n">q4</span><span class="p">);</span>
+
+<span class="w">  </span><span class="c1">// A3 est à l'intersection du cercle (A2, l2) et du cercle (A4, l3).</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">hypot</span><span class="p">(</span><span class="n">a4x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a2x</span><span class="p">,</span><span class="w"> </span><span class="n">a4y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a2y</span><span class="p">);</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">d</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l3</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">abs</span><span class="p">(</span><span class="n">geometry</span><span class="p">.</span><span class="n">l2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l3</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">nullopt</span><span class="p">;</span><span class="w">  </span><span class="c1">// la chaîne ne peut pas se fermer</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">ex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">a4x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a2x</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">;</span><span class="w">  </span><span class="c1">// vecteur unitaire A2 -&gt; A4</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">ey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">a4y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a2y</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">geometry</span><span class="p">.</span><span class="n">l2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">2.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="p">);</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">sqrt</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="n">geometry</span><span class="p">.</span><span class="n">l2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">geometry</span><span class="p">.</span><span class="n">l2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">));</span>
+
+<span class="w">  </span><span class="c1">// Mode d'assemblage : A3 à GAUCHE du vecteur A2 -&gt; A4.</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">a3x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a2x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ex</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ey</span><span class="p">;</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">a3y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a2y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ey</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ex</span><span class="p">;</span>
+
+<span class="w">  </span><span class="c1">// BUG VOLONTAIRE : le décalage du stylo n'est pas appliqué.</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">PenPosition</span><span class="p">{</span><span class="n">a3x</span><span class="p">,</span><span class="w"> </span><span class="n">a3y</span><span class="p">};</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>Le test qui donne la cause et celui qui passe malgré le bug
+(<a class="reference external" href="https://github.com/yguel/informatique_industrielle_avec_ROS2/blob/23421c32fa2c30591ff2855b436d08403e44901e/mujoco/five_bars_ws/src/five_bars_kinematics/test/test_kinematics.cpp#L131-L146">test_kinematics.cpp, lignes 131 à 146</a>) :</p>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">test/test_kinematics.cpp</span><a class="headerlink" href="#id3" title="Lien vers ce code"></a></div>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">TEST_F</span><span class="p">(</span><span class="n">ForwardKinematics</span><span class="p">,</span><span class="w"> </span><span class="n">PenOffsetIsTakenIntoAccount</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="c1">// Le stylo n'est PAS en A3 : un modèle qui l'oublie doit échouer ici.</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">forwardKinematics</span><span class="p">(</span><span class="n">sim_</span><span class="o">-&gt;</span><span class="n">measuredAngles</span><span class="p">(),</span><span class="w"> </span><span class="n">geometry_</span><span class="p">);</span>
+<span class="w">  </span><span class="n">ASSERT_TRUE</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">has_value</span><span class="p">());</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">a3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sim_</span><span class="o">-&gt;</span><span class="n">siteXY</span><span class="p">(</span><span class="s">"A3_link2"</span><span class="p">);</span>
+<span class="w">  </span><span class="n">EXPECT_NEAR</span><span class="p">(</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">hypot</span><span class="p">(</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a3</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a3</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">hypot</span><span class="p">(</span><span class="n">geometry_</span><span class="p">.</span><span class="n">pen_dx</span><span class="p">,</span><span class="w"> </span><span class="n">geometry_</span><span class="p">.</span><span class="n">pen_dy</span><span class="p">),</span><span class="w"> </span><span class="n">kPosTol</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="n">TEST_F</span><span class="p">(</span><span class="n">ForwardKinematics</span><span class="p">,</span><span class="w"> </span><span class="n">UnassemblableConfigurationReturnsNullopt</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">EXPECT_TRUE</span><span class="p">(</span><span class="n">forwardKinematics</span><span class="p">({</span><span class="n">deg</span><span class="p">(</span><span class="mi">110</span><span class="p">),</span><span class="w"> </span><span class="n">deg</span><span class="p">(</span><span class="mi">60</span><span class="p">)},</span><span class="w"> </span><span class="n">geometry_</span><span class="p">).</span><span class="n">has_value</span><span class="p">());</span>
+<span class="w">  </span><span class="c1">// Bras croisés : |A2A4| &lt; |l2 - l3|, la chaîne ne peut pas se fermer.</span>
+<span class="w">  </span><span class="n">EXPECT_FALSE</span><span class="p">(</span><span class="n">forwardKinematics</span><span class="p">({</span><span class="n">deg</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span><span class="w"> </span><span class="n">deg</span><span class="p">(</span><span class="mi">150</span><span class="p">)},</span><span class="w"> </span><span class="n">geometry_</span><span class="p">).</span><span class="n">has_value</span><span class="p">());</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<section id="a-retenir">
+<h3>À retenir<a class="headerlink" href="#a-retenir" title="Lien vers cette rubrique"></a></h3>
+<ul class="simple">
+<li><p>Un test utile <strong>échoue</strong> quand on casse le code qu’il est censé protéger.</p></li>
+<li><p>Un bon test ne dit pas seulement « c’est faux » : il aide à trouver la cause.</p></li>
+<li><p>Vérifier qu’un résultat <strong>existe</strong> ne dit rien sur sa <strong>justesse</strong>.</p></li>
+<li><p>Toujours recompiler avant de conclure : sinon, on teste l’ancien code.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="ex02_isoler_un_test.html" class="btn btn-neutral float-left" title="Exercice 2 — Isoler un test" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yohann Holler.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
