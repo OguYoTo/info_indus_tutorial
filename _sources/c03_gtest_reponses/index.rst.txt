@@ -100,6 +100,48 @@ Les exercices 3, 4 et 6 modifient le code **temporairement**, pour casser volont
 test, et le remettent en état ensuite. L'exercice 5 l'étend durablement : un nouveau test,
 et une nouvelle variante du MGI qui prend en compte les débattements.
 
+****************************
+Le rôle de chaque test
+****************************
+
+Le fichier ``test_kinematics.cpp`` livré contient 10 tests, répartis en trois suites. Chacun est
+responsable d'une propriété précise.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 38 62
+
+   * - Test
+     - Ce qu'il garantit
+   * - **SimulationHarness**
+     - **Le banc d'essai est fiable** (n'utilise pas le code à écrire)
+   * - ``HomePenPositionMatchesCad``
+     - En position *home*, le stylo simulé est à la position mesurée sur la CAO, à 1 mm près.
+   * - ``SimulationTracksCommands``
+     - Les servos simulés atteignent les angles demandés, à 10\ :sup:`-4` rad près.
+   * - **ForwardKinematics**
+     - **Le MGD est juste** (des angles vers la position du stylo)
+   * - ``HomeConfiguration``
+     - Le MGD donne la position simulée du stylo en *home*, à 0,1 mm près : le cas le plus simple.
+   * - ``MatchesMujocoSimulation``
+     - Le MGD reste juste dans 16 configurations, à 0,1 mm près.
+   * - ``PenOffsetIsTakenIntoAccount``
+     - Le décalage entre ``A3`` et la pointe du stylo est bien pris en compte.
+   * - ``UnassemblableConfigurationReturnsNullopt``
+     - Le MGD renvoie ``nullopt`` si la chaîne ne peut pas se fermer, et une solution sinon.
+   * - **InverseKinematics**
+     - **Le MGI est juste** (de la position du stylo vers les angles)
+   * - ``MatchesMujocoSimulation``
+     - Le MGI retrouve les angles simulés dans 16 configurations, à 10\ :sup:`-3` rad près.
+   * - ``ReachesTargetsInSimulation``
+     - Avec les angles calculés par le MGI, le stylo simulé atteint 12 cibles de la zone de dessin,
+       à 0,5 mm près.
+   * - ``InverseOfForwardIsIdentity``
+     - Le MGI annule le MGD : on retrouve les angles de départ, à 10\ :sup:`-9` rad près.
+   * - ``UnreachablePointReturnsNullopt``
+     - Le MGI renvoie ``nullopt`` pour un point hors d'atteinte, et une solution pour un point
+       atteignable.
+
 *****************************
 Organisation des réponses
 *****************************

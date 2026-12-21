@@ -56,6 +56,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#interet">Intérêt</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#les-questions">Les questions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#le-code-concerne">Le code concerné</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#le-role-de-chaque-test">Le rôle de chaque test</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#organisation-des-reponses">Organisation des réponses</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="ex01_etat_initial.html">Exercice 1 — Prendre la mesure de l’état initial</a></li>
 <li class="toctree-l3"><a class="reference internal" href="ex02_isoler_un_test.html">Exercice 2 — Isoler un test</a></li>
@@ -205,6 +206,65 @@ la tolérance <code class="docutils literal notranslate"><span class="pre">kPosT
 <p>Les exercices 3, 4 et 6 modifient le code <strong>temporairement</strong>, pour casser volontairement un
 test, et le remettent en état ensuite. L’exercice 5 l’étend durablement : un nouveau test,
 et une nouvelle variante du MGI qui prend en compte les débattements.</p>
+</section>
+<section id="le-role-de-chaque-test">
+<h2>Le rôle de chaque test<a class="headerlink" href="#le-role-de-chaque-test" title="Lien vers cette rubrique"></a></h2>
+<p>Le fichier <code class="docutils literal notranslate"><span class="pre">test_kinematics.cpp</span></code> livré contient 10 tests, répartis en trois suites. Chacun est
+responsable d’une propriété précise.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 38.0%" />
+<col style="width: 62.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Test</p></th>
+<th class="head"><p>Ce qu’il garantit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>SimulationHarness</strong></p></td>
+<td><p><strong>Le banc d’essai est fiable</strong> (n’utilise pas le code à écrire)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">HomePenPositionMatchesCad</span></code></p></td>
+<td><p>En position <em>home</em>, le stylo simulé est à la position mesurée sur la CAO, à 1 mm près.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SimulationTracksCommands</span></code></p></td>
+<td><p>Les servos simulés atteignent les angles demandés, à 10<sup>-4</sup> rad près.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ForwardKinematics</strong></p></td>
+<td><p><strong>Le MGD est juste</strong> (des angles vers la position du stylo)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HomeConfiguration</span></code></p></td>
+<td><p>Le MGD donne la position simulée du stylo en <em>home</em>, à 0,1 mm près : le cas le plus simple.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MatchesMujocoSimulation</span></code></p></td>
+<td><p>Le MGD reste juste dans 16 configurations, à 0,1 mm près.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PenOffsetIsTakenIntoAccount</span></code></p></td>
+<td><p>Le décalage entre <code class="docutils literal notranslate"><span class="pre">A3</span></code> et la pointe du stylo est bien pris en compte.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UnassemblableConfigurationReturnsNullopt</span></code></p></td>
+<td><p>Le MGD renvoie <code class="docutils literal notranslate"><span class="pre">nullopt</span></code> si la chaîne ne peut pas se fermer, et une solution sinon.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>InverseKinematics</strong></p></td>
+<td><p><strong>Le MGI est juste</strong> (de la position du stylo vers les angles)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MatchesMujocoSimulation</span></code></p></td>
+<td><p>Le MGI retrouve les angles simulés dans 16 configurations, à 10<sup>-3</sup> rad près.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ReachesTargetsInSimulation</span></code></p></td>
+<td><p>Avec les angles calculés par le MGI, le stylo simulé atteint 12 cibles de la zone de dessin,
+à 0,5 mm près.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">InverseOfForwardIsIdentity</span></code></p></td>
+<td><p>Le MGI annule le MGD : on retrouve les angles de départ, à 10<sup>-9</sup> rad près.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UnreachablePointReturnsNullopt</span></code></p></td>
+<td><p>Le MGI renvoie <code class="docutils literal notranslate"><span class="pre">nullopt</span></code> pour un point hors d’atteinte, et une solution pour un point
+atteignable.</p></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="organisation-des-reponses">
 <h2>Organisation des réponses<a class="headerlink" href="#organisation-des-reponses" title="Lien vers cette rubrique"></a></h2>
