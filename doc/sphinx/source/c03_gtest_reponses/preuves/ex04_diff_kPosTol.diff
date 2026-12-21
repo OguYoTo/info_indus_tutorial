@@ -7,7 +7,7 @@ index b870b86..7bc4fcd 100644
  namespace
  {
 -constexpr double kPosTol = 1e-4;     // 0.1 mm entre modèle et simulation
-+constexpr double kPosTol = 2e-3;     // 0.1 mm entre modèle et simulation
++constexpr double kPosTol = 2e-3;
  constexpr double kAngleTol = 1e-3;   // rad
  constexpr double kReachTol = 5e-4;   // 0.5 mm après asservissement simulé
  
