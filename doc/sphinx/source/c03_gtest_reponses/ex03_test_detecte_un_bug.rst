@@ -65,8 +65,8 @@ Dans le conteneur Docker, on recompile avec le MGD faux, puis on lance les 4 tes
    :language: text
    :caption: Sortie complète de la compilation et de ``test_kinematics_cpp --gtest_filter='ForwardKinematics.*'``
 
-Code modifié
-============
+Code
+====
 
 Le MGD volontairement faux :
 
