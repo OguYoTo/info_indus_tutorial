@@ -60,6 +60,25 @@ std::optional<PenPosition> forwardKinematics(const JointAngles & q, const Geomet
 /// @return std::nullopt si le point n'est pas atteignable.
 std::optional<JointAngles> inverseKinematics(const PenPosition & p, const Geometry & geometry);
 
+/// Débattements des actionneurs, en angle absolu (rad). Voir la section `limits` de
+/// five_bars_description/config/geometry.yaml (ou les `range` des pivots du MJCF).
+struct JointLimits
+{
+  double q1_min;
+  double q1_max;
+  double q4_min;
+  double q4_max;
+};
+
+/// true si q1 et q4 sont dans leurs débattements (bornes comprises).
+bool withinLimits(const JointAngles & q, const JointLimits & limits);
+
+/// Modèle géométrique inverse AVEC débattements (exercice 5 de p03s02) :
+/// comme la version géométrique, mais renvoie aussi std::nullopt si la solution du mode
+/// d'assemblage du robot sort des débattements. L'autre mode d'assemblage n'est pas cherché.
+std::optional<JointAngles> inverseKinematics(
+  const PenPosition & p, const Geometry & geometry, const JointLimits & limits);
+
 }  // namespace five_bars_kinematics
 
 #endif  // FIVE_BARS_KINEMATICS__KINEMATICS_HPP_
