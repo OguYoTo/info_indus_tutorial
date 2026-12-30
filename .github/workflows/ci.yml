@@ -21,8 +21,8 @@ jobs:
       - name: Image Docker (ROS 2 Jazzy + MuJoCo + gtest) et compilation du workspace
         uses: docker/build-push-action@v6
         with:
-          context: .
-          file: docker/Dockerfile
+          context: mujoco/five_bars_ws
+          file: mujoco/five_bars_ws/docker/Dockerfile
           target: ci
           tags: five_bars:ci
           load: true
