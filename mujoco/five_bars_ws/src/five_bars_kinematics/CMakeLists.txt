@@ -44,6 +44,7 @@ if(BUILD_TESTING)
   ament_add_pytest_test(test_kinematics_py test/test_kinematics.py
     TIMEOUT 300
     ENV FIVE_BARS_MJCF=${FIVE_BARS_MJCF})
+  ament_add_pytest_test(test_methode_algebrique_py test/test_methode_algebrique.py)
 endif()
 
 ament_package()

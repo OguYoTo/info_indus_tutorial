@@ -91,5 +91,22 @@ def inverse_kinematics(x: float, y: float, geometry: Geometry) -> Optional[Tuple
     bras plan à 2 segments de longueurs l1 et |A2P|. Une fois A2 trouvé, on en déduit
     A3, puis A4 (et q4) par la chaîne droite A5 -> A4 -> A3.
     """
-    # TODO : implémenter le modèle géométrique inverse.
-    raise NotImplementedError("inverse_kinematics n'est pas encore implémenté")
+    g = geometry
+    # 1. Le stylo vu depuis A2 : distance lp et angle beta (constants)
+    lp = math.hypot(g.l2 + g.pen_dx, g.pen_dy)
+    beta = math.atan2(g.pen_dy, g.l2 + g.pen_dx)
+    # 2. A2 : croisement des cercles autour de A1 et du stylo
+    a2 = circle_intersection((0.0, 0.0), g.l1, (x, y), lp, left=True)
+    if a2 is None:
+        return None
+    # 3. A3 : on part de A2, dans la direction de l'avant-bras gauche
+    theta2 = math.atan2(y - a2[1], x - a2[0]) - beta
+    a3 = (a2[0] + g.l2 * math.cos(theta2), a2[1] + g.l2 * math.sin(theta2))
+    # 4. A4 : croisement des cercles autour de A5 et de A3
+    a4 = circle_intersection((g.l0, 0.0), g.l4, a3, g.l3, left=False)
+    if a4 is None:
+        return None
+    # 5. Angles des deux moteurs
+    q1 = math.atan2(a2[1], a2[0])
+    q4 = math.atan2(a4[1], a4[0] - g.l0)
+    return (q1, q4)
