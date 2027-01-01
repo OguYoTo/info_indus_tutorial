@@ -1,0 +1,356 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modèles géométriques &mdash; Documentation HyHa_info_indus_tutorial 6/11</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2f145f6b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=9fa13950"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=30646c52"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="prev" title="Exercice 6 — Supprimer une protection" href="../c03_gtest_reponses/ex06_supprimer_une_protection.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            HyHa_info_indus_tutorial
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Sommaire</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../c03_gtest_reponses/index.html">Réponses aux exercices : tests C++ avec Google Test</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Modèles géométriques</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#notations">Notations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#l-outil-croiser-deux-cercles">L’outil : croiser deux cercles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#modele-direct">Modèle direct</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#etape-1-placer-les-bouts-des-bras">Étape 1 : placer les bouts des bras</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#etape-2-trouver-a3">Étape 2 : trouver A3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#etape-3-ajouter-le-decalage-du-stylo">Étape 3 : ajouter le décalage du stylo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#exemple-chiffre">Exemple chiffré</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#modele-inverse">Modèle inverse</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#etape-1-le-stylo-vu-depuis-a2">Étape 1 : le stylo vu depuis A2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#etape-2-trouver-a2">Étape 2 : trouver A2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#etape-3-trouver-a3">Étape 3 : trouver A3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#etape-4-trouver-a4">Étape 4 : trouver A4</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#etape-5-en-deduire-les-angles">Étape 5 : en déduire les angles</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#seconde-methode-pour-le-modele-direct">Seconde méthode pour le modèle direct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#limites">Limites</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">HyHa_info_indus_tutorial</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Modèles géométriques</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/Equations_geometriques/index.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="modeles-geometriques">
+<span id="id1"></span><h1>Modèles géométriques<a class="headerlink" href="#modeles-geometriques" title="Lien vers cette rubrique"></a></h1>
+<p>Cette page explique les calculs du projet :</p>
+<ul class="simple">
+<li><p>le <strong>modèle direct</strong> donne la position du stylo à partir des angles des moteurs ;</p></li>
+<li><p>le <strong>modèle inverse</strong> donne les angles des moteurs à partir de la position du stylo.</p></li>
+</ul>
+<p>Ils sont écrits en C++ (<code class="docutils literal notranslate"><span class="pre">kinematics.cpp</span></code>) et en Python (<code class="docutils literal notranslate"><span class="pre">kinematics.py</span></code>), avec la même méthode.</p>
+<section id="notations">
+<h2>Notations<a class="headerlink" href="#notations" title="Lien vers cette rubrique"></a></h2>
+<p>Le repère a pour origine A1. L’axe x va de A1 vers A5 et l’axe y va vers le stylo.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Notation</p></th>
+<th class="head"><p>Signification</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(q_1\)</span></p></td>
+<td><p>Angle du bras gauche A1A2 par rapport à l’axe x (moteur en A1)</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(q_4\)</span></p></td>
+<td><p>Angle du bras droit A5A4 par rapport à l’axe x (moteur en A5)</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(l_0\)</span></p></td>
+<td><p>Distance A1A5 entre les moteurs : 137,98 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(l_1, l_2\)</span></p></td>
+<td><p>Bras gauche A1A2 : 80 mm. Avant-bras gauche A2A3 : 157 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(l_3, l_4\)</span></p></td>
+<td><p>Avant-bras droit A3A4 : 147 mm. Bras droit A4A5 : 79 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(p_x, p_y\)</span></p></td>
+<td><p>Décalage du stylo par rapport à A3 : -16 mm le long de A2A3, 21 mm sur sa gauche
+(<code class="docutils literal notranslate"><span class="pre">pen_dx</span></code> et <code class="docutils literal notranslate"><span class="pre">pen_dy</span></code> dans le code)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Le code utilise des <strong>mètres</strong> et des <strong>radians</strong>. Les exemples de cette page sont en
+millimètres et en degrés, pour être plus lisibles.</p>
+</div>
+</section>
+<section id="l-outil-croiser-deux-cercles">
+<h2>L’outil : croiser deux cercles<a class="headerlink" href="#l-outil-croiser-deux-cercles" title="Lien vers cette rubrique"></a></h2>
+<p>Une articulation inconnue est toujours à une distance connue de deux points. Elle se trouve donc
+au <strong>croisement de deux cercles</strong>.</p>
+<p>On cherche les points communs au cercle de centre <span class="math notranslate nohighlight">\(C_1\)</span> et de rayon <span class="math notranslate nohighlight">\(r_1\)</span>, et au
+cercle de centre <span class="math notranslate nohighlight">\(C_2\)</span> et de rayon <span class="math notranslate nohighlight">\(r_2\)</span>. On note <span class="math notranslate nohighlight">\(d\)</span> la distance entre les
+centres et <span class="math notranslate nohighlight">\(\vec{e}\)</span> le vecteur unitaire qui va de <span class="math notranslate nohighlight">\(C_1\)</span> vers <span class="math notranslate nohighlight">\(C_2\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[a = \frac{r_1^2 - r_2^2 + d^2}{2d}
+\qquad
+h = \sqrt{r_1^2 - a^2}\]</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(a\)</span> est la distance à parcourir depuis <span class="math notranslate nohighlight">\(C_1\)</span> le long de <span class="math notranslate nohighlight">\(\vec{e}\)</span> ;</p></li>
+<li><p><span class="math notranslate nohighlight">\(h\)</span> est l’écart à faire ensuite perpendiculairement.</p></li>
+</ul>
+<p>Avec <span class="math notranslate nohighlight">\(\vec{n} = (-e_y, e_x)\)</span>, la perpendiculaire à gauche de <span class="math notranslate nohighlight">\(\vec{e}\)</span>, les deux
+solutions sont :</p>
+<div class="math notranslate nohighlight">
+\[M = C_1 + a\,\vec{e} \pm h\,\vec{n}\]</div>
+<p>Le signe <span class="math notranslate nohighlight">\(+\)</span> donne le point à gauche de <span class="math notranslate nohighlight">\(C_1 C_2\)</span>, le signe <span class="math notranslate nohighlight">\(-\)</span> celui de droite.</p>
+<p>Les cercles ne se croisent pas si <span class="math notranslate nohighlight">\(d &gt; r_1 + r_2\)</span> (trop éloignés) ou si
+<span class="math notranslate nohighlight">\(d &lt; |r_1 - r_2|\)</span> (l’un est dans l’autre). Le mécanisme ne peut alors pas se fermer, et la
+fonction renvoie <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+</section>
+<section id="modele-direct">
+<h2>Modèle direct<a class="headerlink" href="#modele-direct" title="Lien vers cette rubrique"></a></h2>
+<p><strong>On connaît</strong> <span class="math notranslate nohighlight">\(q_1\)</span> et <span class="math notranslate nohighlight">\(q_4\)</span>. <strong>On cherche</strong> la position <span class="math notranslate nohighlight">\(P\)</span> du stylo.</p>
+<figure class="align-center" id="id2">
+<a class="reference internal image-reference" href="../_images/intersection_cercles.svg"><img alt="A3 au croisement du cercle de centre A2 et du cercle de centre A4" src="../_images/intersection_cercles.svg" style="width: 90%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Le mécanisme à l’échelle pour q1 = 110° et q4 = 40°. A3 est au croisement des deux cercles.</span><a class="headerlink" href="#id2" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+<section id="etape-1-placer-les-bouts-des-bras">
+<h3>Étape 1 : placer les bouts des bras<a class="headerlink" href="#etape-1-placer-les-bouts-des-bras" title="Lien vers cette rubrique"></a></h3>
+<div class="math notranslate nohighlight">
+\[\begin{split}A_2 = \begin{pmatrix} l_1 \cos q_1 \\ l_1 \sin q_1 \end{pmatrix}
+\qquad
+A_4 = \begin{pmatrix} l_0 + l_4 \cos q_4 \\ l_4 \sin q_4 \end{pmatrix}\end{split}\]</div>
+</section>
+<section id="etape-2-trouver-a3">
+<h3>Étape 2 : trouver A3<a class="headerlink" href="#etape-2-trouver-a3" title="Lien vers cette rubrique"></a></h3>
+<p>A3 est à la distance <span class="math notranslate nohighlight">\(l_2\)</span> de A2 et <span class="math notranslate nohighlight">\(l_3\)</span> de A4. On croise donc le cercle
+<span class="math notranslate nohighlight">\((A_2, l_2)\)</span> et le cercle <span class="math notranslate nohighlight">\((A_4, l_3)\)</span>.</p>
+<p>Il y a deux solutions. On garde celle qui est <strong>à gauche</strong> du vecteur
+<span class="math notranslate nohighlight">\(\overrightarrow{A_2 A_4}\)</span> : c’est l’assemblage du vrai robot, avec A3 loin des moteurs.</p>
+</section>
+<section id="etape-3-ajouter-le-decalage-du-stylo">
+<h3>Étape 3 : ajouter le décalage du stylo<a class="headerlink" href="#etape-3-ajouter-le-decalage-du-stylo" title="Lien vers cette rubrique"></a></h3>
+<p>Le stylo est fixé sur l’avant-bras gauche. On note <span class="math notranslate nohighlight">\(\vec{u}\)</span> la direction de A2 vers A3, et
+<span class="math notranslate nohighlight">\(\vec{v}\)</span> sa perpendiculaire à gauche :</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\vec{u} = \frac{\overrightarrow{A_2 A_3}}{l_2}
+\qquad
+\vec{v} = \begin{pmatrix} -u_y \\ u_x \end{pmatrix}
+\qquad
+P = A_3 + p_x\,\vec{u} + p_y\,\vec{v}\end{split}\]</div>
+</section>
+<section id="exemple-chiffre">
+<h3>Exemple chiffré<a class="headerlink" href="#exemple-chiffre" title="Lien vers cette rubrique"></a></h3>
+<p>Pour <span class="math notranslate nohighlight">\(q_1 = 110°\)</span> et <span class="math notranslate nohighlight">\(q_4 = 40°\)</span> :</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Grandeur</p></th>
+<th class="head"><p>Valeur</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>A2</p></td>
+<td><p>(-27,36 ; 75,18) mm</p></td>
+</tr>
+<tr class="row-odd"><td><p>A4</p></td>
+<td><p>(198,50 ; 50,78) mm</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(d\)</span>, <span class="math notranslate nohighlight">\(a\)</span>, <span class="math notranslate nohighlight">\(h\)</span></p></td>
+<td><p>227,17 mm, 120,28 mm, 100,91 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p>A3</p></td>
+<td><p>(103,06 ; 162,58) mm</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Stylo P</strong></p></td>
+<td><p><strong>(78,07 ; 171,12) mm</strong></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="modele-inverse">
+<h2>Modèle inverse<a class="headerlink" href="#modele-inverse" title="Lien vers cette rubrique"></a></h2>
+<p><strong>On connaît</strong> la position <span class="math notranslate nohighlight">\(P = (x, y)\)</span> du stylo. <strong>On cherche</strong> <span class="math notranslate nohighlight">\(q_1\)</span> et <span class="math notranslate nohighlight">\(q_4\)</span>.
+On remonte du stylo vers les moteurs.</p>
+<section id="etape-1-le-stylo-vu-depuis-a2">
+<h3>Étape 1 : le stylo vu depuis A2<a class="headerlink" href="#etape-1-le-stylo-vu-depuis-a2" title="Lien vers cette rubrique"></a></h3>
+<p>Le stylo et l’avant-bras gauche forment une seule pièce rigide. La distance <span class="math notranslate nohighlight">\(l_p\)</span> entre A2
+et P est donc constante, tout comme l’angle <span class="math notranslate nohighlight">\(\beta\)</span> entre A2A3 et A2P :</p>
+<div class="math notranslate nohighlight">
+\[l_p = \sqrt{(l_2 + p_x)^2 + p_y^2} \approx 142{,}56 \text{ mm}
+\qquad
+\beta = \operatorname{atan2}(p_y,\; l_2 + p_x) \approx 8{,}47°\]</div>
+</section>
+<section id="etape-2-trouver-a2">
+<h3>Étape 2 : trouver A2<a class="headerlink" href="#etape-2-trouver-a2" title="Lien vers cette rubrique"></a></h3>
+<p>On croise le cercle <span class="math notranslate nohighlight">\((A_1, l_1)\)</span> et le cercle <span class="math notranslate nohighlight">\((P, l_p)\)</span>. On garde la solution <strong>à
+gauche</strong> de <span class="math notranslate nohighlight">\(\overrightarrow{A_1 P}\)</span> : le coude gauche plie vers la gauche.</p>
+</section>
+<section id="etape-3-trouver-a3">
+<h3>Étape 3 : trouver A3<a class="headerlink" href="#etape-3-trouver-a3" title="Lien vers cette rubrique"></a></h3>
+<p>La direction de A2A3 est celle de A2P, tournée de <span class="math notranslate nohighlight">\(-\beta\)</span> :</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\theta_2 = \operatorname{atan2}(y - y_{A_2},\; x - x_{A_2}) - \beta
+\qquad
+A_3 = A_2 + l_2 \begin{pmatrix} \cos\theta_2 \\ \sin\theta_2 \end{pmatrix}\end{split}\]</div>
+</section>
+<section id="etape-4-trouver-a4">
+<h3>Étape 4 : trouver A4<a class="headerlink" href="#etape-4-trouver-a4" title="Lien vers cette rubrique"></a></h3>
+<p>On croise le cercle <span class="math notranslate nohighlight">\((A_5, l_4)\)</span> et le cercle <span class="math notranslate nohighlight">\((A_3, l_3)\)</span>. On garde la solution <strong>à
+droite</strong> de <span class="math notranslate nohighlight">\(\overrightarrow{A_5 A_3}\)</span> : le coude droit plie vers la droite.</p>
+</section>
+<section id="etape-5-en-deduire-les-angles">
+<h3>Étape 5 : en déduire les angles<a class="headerlink" href="#etape-5-en-deduire-les-angles" title="Lien vers cette rubrique"></a></h3>
+<div class="math notranslate nohighlight">
+\[q_1 = \operatorname{atan2}(y_{A_2},\; x_{A_2})
+\qquad
+q_4 = \operatorname{atan2}(y_{A_4},\; x_{A_4} - l_0)\]</div>
+<p>Si l’un des croisements n’existe pas, le point est inatteignable et la fonction renvoie <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<p><strong>Vérification :</strong> avec P = (78,07 ; 171,12) mm, on retrouve <span class="math notranslate nohighlight">\(q_1 = 110°\)</span> et
+<span class="math notranslate nohighlight">\(q_4 = 40°\)</span>, les angles de l’exemple précédent.</p>
+</section>
+</section>
+<section id="seconde-methode-pour-le-modele-direct">
+<h2>Seconde méthode pour le modèle direct<a class="headerlink" href="#seconde-methode-pour-le-modele-direct" title="Lien vers cette rubrique"></a></h2>
+<p>Nous avons aussi trouvé A3 par un calcul algébrique, écrit au départ sous MATLAB. Il sert à
+<strong>vérifier</strong> le modèle direct dans <code class="docutils literal notranslate"><span class="pre">test_methode_algebrique.py</span></code>.</p>
+<p>On note <span class="math notranslate nohighlight">\((a, b)\)</span> les coordonnées de <span class="math notranslate nohighlight">\(\overrightarrow{A_2 A_4}\)</span> et <span class="math notranslate nohighlight">\(\theta_3\)</span> la
+direction de A4 vers A3. Ici, <span class="math notranslate nohighlight">\(a\)</span> n’est pas la distance de la méthode des cercles. La
+condition <span class="math notranslate nohighlight">\(A_2 A_3 = l_2\)</span> s’écrit :</p>
+<div class="math notranslate nohighlight">
+\[(a + l_3 \cos\theta_3)^2 + (b + l_3 \sin\theta_3)^2 = l_2^2\]</div>
+<p>On développe, en posant <span class="math notranslate nohighlight">\(k = l_2^2 - l_3^2 - a^2 - b^2\)</span> :</p>
+<div class="math notranslate nohighlight">
+\[2 a l_3 \cos\theta_3 + 2 b l_3 \sin\theta_3 = k\]</div>
+<p>Avec <span class="math notranslate nohighlight">\(t = \tan(\theta_3 / 2)\)</span>, on a <span class="math notranslate nohighlight">\(\cos\theta_3 = \frac{1 - t^2}{1 + t^2}\)</span> et
+<span class="math notranslate nohighlight">\(\sin\theta_3 = \frac{2t}{1 + t^2}\)</span>. On obtient une équation du second degré :</p>
+<div class="math notranslate nohighlight">
+\[(k + 2 a l_3)\,t^2 - 4 b l_3\,t + (k - 2 a l_3) = 0\]</div>
+<ul class="simple">
+<li><p>Si le discriminant est négatif, le mécanisme ne peut pas se fermer.</p></li>
+<li><p>Sinon, la racine avec le signe <span class="math notranslate nohighlight">\(+\)</span> devant la racine carrée du discriminant correspond à
+l’assemblage du robot.</p></li>
+</ul>
+<p>On ajoute ensuite le décalage du stylo, comme à l’étape 3 du modèle direct.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><span class="math notranslate nohighlight">\(\theta_3\)</span> va de A4 vers A3. L’angle <span class="math notranslate nohighlight">\(q_3\)</span> du schéma du cours est dans l’autre
+sens : les deux diffèrent de 180°.</p>
+</div>
+</section>
+<section id="limites">
+<h2>Limites<a class="headerlink" href="#limites" title="Lien vers cette rubrique"></a></h2>
+<ul class="simple">
+<li><p>Les modèles ne vérifient pas les débattements des moteurs. Seule une variante C++ du modèle
+inverse le fait (voir <a class="reference internal" href="../c03_gtest_reponses/ex05_ajouter_un_test.html#c03-gtest-ex05"><span class="std std-ref">Exercice 5 — Ajouter un test</span></a>).</p></li>
+<li><p>Ils supposent des pièces rigides et sans jeu.</p></li>
+<li><p>Ils n’ont pas été essayés sur le robot réel.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="../c03_gtest_reponses/ex06_supprimer_une_protection.html" class="btn btn-neutral float-left" title="Exercice 6 — Supprimer une protection" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yohann Holler.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

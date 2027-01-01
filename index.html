@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HyHa_info_indus_tutorial documentation &mdash; Documentation HyHa_info_indus_tutorial 6/11</title>
+  <title>Mécanisme 5 barres : tests et doc &mdash; Documentation HyHa_info_indus_tutorial 6/11</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
@@ -24,6 +24,7 @@
       <script src="_static/copybutton.js?v=30646c52"></script>
       <script src="_static/translations.js?v=e6b791cb"></script>
       <script src="_static/design-tabs.js?v=f930bc37"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Recherche" href="search.html" />
@@ -49,9 +50,10 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+              <p class="caption" role="heading"><span class="caption-text">Sommaire</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="c03_gtest_reponses/index.html">Réponses aux exercices : tests C++ avec Google Test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Equations_geometriques/index.html">Modèles géométriques</a></li>
 </ul>
 
         </div>
@@ -68,7 +70,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">HyHa_info_indus_tutorial documentation</li>
+      <li class="breadcrumb-item active">Mécanisme 5 barres : tests et doc</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/index.rst.txt" rel="nofollow"> Afficher la source de la page</a>
       </li>
@@ -78,17 +80,85 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="hyha-info-indus-tutorial-documentation">
-<h1>HyHa_info_indus_tutorial documentation<a class="headerlink" href="#hyha-info-indus-tutorial-documentation" title="Lien vers cette rubrique"></a></h1>
-<p>Add your content using <code class="docutils literal notranslate"><span class="pre">reStructuredText</span></code> syntax. See the
-<a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/restructuredtext/index.html">reStructuredText</a>
-documentation for details.</p>
-<p>J’ai rajouté ça, est ce que ca te va ???
-2eme ajout accepte stp</p>
-<p>Essai 2</p>
-<p>Petit test</p>
+  <section id="mecanisme-5-barres-tests-et-doc">
+<h1>Mécanisme 5 barres : tests et doc<a class="headerlink" href="#mecanisme-5-barres-tests-et-doc" title="Lien vers cette rubrique"></a></h1>
+<p>Ce projet porte sur un robot de dessin à deux moteurs, le <strong>mécanisme 5 barres</strong>
+(ou pantographe). Nous avons écrit ses modèles géométriques, en C++ et en Python, en suivant
+un développement guidé par les tests.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="_images/schema_cinematique.svg"><img alt="Schéma cinématique du mécanisme 5 barres, avec les points A1 à A5" src="_images/schema_cinematique.svg" style="width: 70%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Schéma cinématique du mécanisme (source : cours de M. Yguel).</span><a class="headerlink" href="#id1" title="Lien vers cette image"></a></p>
+</figcaption>
+</figure>
+<section id="le-mecanisme">
+<h2>Le mécanisme<a class="headerlink" href="#le-mecanisme" title="Lien vers cette rubrique"></a></h2>
+<p>Les moteurs sont en <strong>A1</strong> et <strong>A5</strong>. Les articulations A2, A3 et A4 sont libres. Le stylo est
+fixé sur l’avant-bras gauche, avec un décalage par rapport à A3.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 55.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Nom</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Valeur</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>l0</p></td>
+<td><p>A1A5, distance entre les moteurs</p></td>
+<td><p>137,98 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p>l1</p></td>
+<td><p>A1A2, bras gauche</p></td>
+<td><p>80 mm</p></td>
+</tr>
+<tr class="row-even"><td><p>l2</p></td>
+<td><p>A2A3, avant-bras gauche</p></td>
+<td><p>157 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p>l3</p></td>
+<td><p>A3A4, avant-bras droit</p></td>
+<td><p>147 mm</p></td>
+</tr>
+<tr class="row-even"><td><p>l4</p></td>
+<td><p>A4A5, bras droit</p></td>
+<td><p>79 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p>pen_dx</p></td>
+<td><p>Décalage du stylo le long de A2A3</p></td>
+<td><p>-16 mm</p></td>
+</tr>
+<tr class="row-even"><td><p>pen_dy</p></td>
+<td><p>Décalage du stylo sur le côté gauche de A2A3</p></td>
+<td><p>21 mm</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ce-qu-on-calcule">
+<h2>Ce qu’on calcule<a class="headerlink" href="#ce-qu-on-calcule" title="Lien vers cette rubrique"></a></h2>
+<ul class="simple">
+<li><p><strong>Modèle direct</strong> : à partir des angles des moteurs (q1, q4), trouver la position (x, y)
+du stylo.</p></li>
+<li><p><strong>Modèle inverse</strong> : à partir de la position (x, y) voulue, trouver les angles (q1, q4).</p></li>
+</ul>
+</section>
+<section id="comment-on-verifie-le-code">
+<h2>Comment on vérifie le code<a class="headerlink" href="#comment-on-verifie-le-code" title="Lien vers cette rubrique"></a></h2>
+<ul class="simple">
+<li><p>Les tests comparent nos calculs à une <strong>simulation MuJoCo</strong> du robot.</p></li>
+<li><p>Un test supplémentaire compare le modèle direct à une <strong>seconde méthode de calcul</strong>.</p></li>
+<li><p>GitHub relance les tests à chaque <em>pull request</em>.</p></li>
+<li><p>Cette documentation est publiée automatiquement à chaque modification de la branche
+<code class="docutils literal notranslate"><span class="pre">rolling</span></code>.</p></li>
+</ul>
 <div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<p class="caption" role="heading"><span class="caption-text">Sommaire</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="c03_gtest_reponses/index.html">Réponses aux exercices : tests C++ avec Google Test</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="c03_gtest_reponses/index.html#interet">Intérêt</a></li>
@@ -98,8 +168,18 @@ documentation for details.</p>
 <li class="toctree-l2"><a class="reference internal" href="c03_gtest_reponses/index.html#organisation-des-reponses">Organisation des réponses</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="Equations_geometriques/index.html">Modèles géométriques</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Equations_geometriques/index.html#notations">Notations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Equations_geometriques/index.html#l-outil-croiser-deux-cercles">L’outil : croiser deux cercles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Equations_geometriques/index.html#modele-direct">Modèle direct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Equations_geometriques/index.html#modele-inverse">Modèle inverse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Equations_geometriques/index.html#seconde-methode-pour-le-modele-direct">Seconde méthode pour le modèle direct</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Equations_geometriques/index.html#limites">Limites</a></li>
+</ul>
+</li>
 </ul>
 </div>
+</section>
 </section>
 
 
