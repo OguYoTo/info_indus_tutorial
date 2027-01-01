@@ -1,0 +1,378 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="fr" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tests &mdash; Documentation HyHa_info_indus_tutorial 6/11</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=2f145f6b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=9fa13950"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=30646c52"></script>
+      <script src="../_static/translations.js?v=e6b791cb"></script>
+      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="prev" title="Modèles géométriques" href="../Equations_geometriques/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            HyHa_info_indus_tutorial
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Rechercher docs" aria-label="Rechercher docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Sommaire</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../c03_gtest_reponses/index.html">Réponses aux exercices : tests C++ avec Google Test</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../Equations_geometriques/index.html">Modèles géométriques</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Tests</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#pourquoi-tester">Pourquoi tester ?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#lancer-les-tests">Lancer les tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#la-reference-utilisee">La référence utilisée</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ce-que-chaque-test-verifie">Ce que chaque test vérifie</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#tests-du-cours">Tests du cours</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tests-ajoutes-par-le-groupe">Tests ajoutés par le groupe</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#notre-test-python-deux-methodes-de-calcul">Notre test Python : deux méthodes de calcul</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#les-tests-detectent-ils-les-erreurs">Les tests détectent-ils les erreurs ?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#tests-automatiques">Tests automatiques</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#limites">Limites</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">HyHa_info_indus_tutorial</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Tests</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/Tests/index.rst.txt" rel="nofollow"> Afficher la source de la page</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="tests">
+<span id="id1"></span><h1>Tests<a class="headerlink" href="#tests" title="Lien vers cette rubrique"></a></h1>
+<p>Cette page explique comment nous vérifions les <a class="reference internal" href="../Equations_geometriques/index.html#modeles-geometriques"><span class="std std-ref">modèles géométriques</span></a> :
+comment lancer les tests, ce que chacun vérifie, et ce qu’ils ne peuvent pas voir.</p>
+<section id="pourquoi-tester">
+<h2>Pourquoi tester ?<a class="headerlink" href="#pourquoi-tester" title="Lien vers cette rubrique"></a></h2>
+<p>Une erreur de signe ou un décalage oublié donne une position fausse, mais crédible. Elle ne se voit
+pas en relisant le code. Un test appelle notre fonction avec des valeurs choisies et compare le
+résultat à une référence.</p>
+<p>Nous avons suivi un <strong>développement guidé par les tests</strong> :</p>
+<ol class="arabic simple">
+<li><p>les tests du cours existent avant le code, donc ils échouent ;</p></li>
+<li><p>nous écrivons les fonctions ;</p></li>
+<li><p>les tests passent.</p></li>
+</ol>
+<p>L’historique du dépôt le montre : les tests échouent sur la
+<a class="reference external" href="https://github.com/OguYoTo/info_indus_tutorial/pull/13">PR 13</a>, où les fonctions Python sont
+encore vides, et passent sur la
+<a class="reference external" href="https://github.com/OguYoTo/info_indus_tutorial/pull/14">PR 14</a>, où elles sont écrites.</p>
+</section>
+<section id="lancer-les-tests">
+<h2>Lancer les tests<a class="headerlink" href="#lancer-les-tests" title="Lien vers cette rubrique"></a></h2>
+<p>Les tests Python se lancent sans ROS 2 et sans robot. Depuis la racine du dépôt, il faut d’abord
+préparer l’environnement, une seule fois :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+pip<span class="w"> </span>install<span class="w"> </span>mujoco<span class="w"> </span>numpy<span class="w"> </span>pytest
+</pre></div>
+</div>
+<p>Puis, dans chaque nouveau terminal, indiquer où se trouvent le code et le modèle du robot :</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+<span class="nb">export</span><span class="w"> </span><span class="nv">WS</span><span class="o">=</span><span class="nv">$PWD</span>/mujoco/five_bars_ws/src
+<span class="nb">export</span><span class="w"> </span><span class="nv">PYTHONPATH</span><span class="o">=</span><span class="nv">$WS</span>/five_bars_mujoco:<span class="nv">$WS</span>/five_bars_kinematics
+<span class="nb">export</span><span class="w"> </span><span class="nv">FIVE_BARS_MJCF</span><span class="o">=</span><span class="nv">$WS</span>/five_bars_description/mjcf/five_bars.xml
+</pre></div>
+</div>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Pour lancer</p></th>
+<th class="head"><p>Commande</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Tous les tests</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-q</span> <span class="pre">$WS/five_bars_kinematics/test</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Le modèle direct seul</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-q</span> <span class="pre">-k</span> <span class="pre">ForwardKinematics</span> <span class="pre">$WS/five_bars_kinematics/test</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Notre test seul</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pytest</span> <span class="pre">-q</span> <span class="pre">$WS/five_bars_kinematics/test/test_methode_algebrique.py</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Résultat attendu</strong> pour tous les tests : <code class="docutils literal notranslate"><span class="pre">12</span> <span class="pre">passed,</span> <span class="pre">285</span> <span class="pre">subtests</span> <span class="pre">passed</span></code>.</p>
+<p>Un <em>subtest</em> est la même vérification répétée avec d’autres valeurs, par exemple un autre couple
+d’angles.</p>
+</section>
+<section id="la-reference-utilisee">
+<h2>La référence utilisée<a class="headerlink" href="#la-reference-utilisee" title="Lien vers cette rubrique"></a></h2>
+<p>Un test n’a de valeur que si la bonne réponse vient d’ailleurs que du code testé. Nous utilisons
+trois références :</p>
+<ul class="simple">
+<li><p><strong>la simulation MuJoCo</strong> : elle assemble les pièces du robot et calcule leur position sans
+utiliser nos formules ;</p></li>
+<li><p><strong>l’aller-retour</strong> : angles, puis position, puis angles doit redonner les angles de départ ;</p></li>
+<li><p><strong>une seconde méthode de calcul</strong>, algébrique.</p></li>
+</ul>
+</section>
+<section id="ce-que-chaque-test-verifie">
+<h2>Ce que chaque test vérifie<a class="headerlink" href="#ce-que-chaque-test-verifie" title="Lien vers cette rubrique"></a></h2>
+<section id="tests-du-cours">
+<h3>Tests du cours<a class="headerlink" href="#tests-du-cours" title="Lien vers cette rubrique"></a></h3>
+<p>Ces 10 tests existent en Python (<code class="docutils literal notranslate"><span class="pre">test_kinematics.py</span></code>) et en C++ (<code class="docutils literal notranslate"><span class="pre">test_kinematics.cpp</span></code>).</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 48.0%" />
+<col style="width: 37.0%" />
+<col style="width: 15.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Ce qui est vérifié</p></th>
+<th class="head"><p>Comparé à</p></th>
+<th class="head"><p>Tolérance</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Simulation</strong> : position de départ du stylo</p></td>
+<td><p>Mesure sur la CAO</p></td>
+<td><p>1 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Simulation</strong> : les moteurs atteignent les angles demandés</p></td>
+<td><p>Angles demandés</p></td>
+<td><p>0,0001 rad</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Direct</strong> : position du stylo au départ</p></td>
+<td><p>Simulation</p></td>
+<td><p>0,1 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Direct</strong> : position du stylo pour 16 couples d’angles</p></td>
+<td><p>Simulation</p></td>
+<td><p>0,1 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Direct</strong> : le décalage du stylo est bien pris en compte</p></td>
+<td><p>Distance entre A3 et le stylo</p></td>
+<td><p>0,1 mm</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Direct</strong> : un assemblage impossible est refusé</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p><strong>Inverse</strong> : angles des moteurs pour 16 positions</p></td>
+<td><p>Simulation</p></td>
+<td><p>0,001 rad</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Inverse</strong> : le robot simulé atteint 12 points de la zone de dessin</p></td>
+<td><p>Point visé</p></td>
+<td><p>0,5 mm</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Inverse</strong> : aller-retour angles, position, angles</p></td>
+<td><p>Angles de départ</p></td>
+<td><p>10<sup>-9</sup> rad</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Inverse</strong> : un point inatteignable est refusé</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Les deux premiers vérifient la <strong>simulation elle-même</strong>. S’ils échouent, il faut les corriger
+d’abord, car les autres résultats ne sont plus fiables.</p>
+</section>
+<section id="tests-ajoutes-par-le-groupe">
+<h3>Tests ajoutés par le groupe<a class="headerlink" href="#tests-ajoutes-par-le-groupe" title="Lien vers cette rubrique"></a></h3>
+<ul class="simple">
+<li><p><strong>En C++</strong>, <code class="docutils literal notranslate"><span class="pre">AcceptedPointsRespectJointLimits</span></code> vérifie qu’un point accepté respecte les limites
+des moteurs. Il est décrit dans <a class="reference internal" href="../c03_gtest_reponses/ex05_ajouter_un_test.html#c03-gtest-ex05"><span class="std std-ref">Exercice 5 — Ajouter un test</span></a>.</p></li>
+<li><p><strong>En Python</strong>, <code class="docutils literal notranslate"><span class="pre">test_methode_algebrique.py</span></code> compare deux méthodes de calcul. Il est décrit
+ci-dessous.</p></li>
+</ul>
+</section>
+</section>
+<section id="notre-test-python-deux-methodes-de-calcul">
+<h2>Notre test Python : deux méthodes de calcul<a class="headerlink" href="#notre-test-python-deux-methodes-de-calcul" title="Lien vers cette rubrique"></a></h2>
+<p>Le code trouve le point A3 en croisant deux cercles. Notre test refait le calcul avec une équation du
+second degré, écrite au départ sous MATLAB (voir <a class="reference internal" href="../Equations_geometriques/index.html#modeles-geometriques"><span class="std std-ref">Modèles géométriques</span></a>). Les deux méthodes
+doivent donner la même position du stylo.</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">Comparaison des deux méthodes, dans test_methode_algebrique.py</span><a class="headerlink" href="#id2" title="Lien vers ce code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">test_meme_position_du_stylo</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Les deux méthodes concordent sur tout le débattement des moteurs."""</span>
+    <span class="k">for</span> <span class="n">q1_deg</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">171</span><span class="p">,</span> <span class="mi">10</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">q4_deg</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">151</span><span class="p">,</span> <span class="mi">10</span><span class="p">):</span>
+            <span class="k">with</span> <span class="bp">self</span><span class="o">.</span><span class="n">subTest</span><span class="p">(</span><span class="n">q1_deg</span><span class="o">=</span><span class="n">q1_deg</span><span class="p">,</span> <span class="n">q4_deg</span><span class="o">=</span><span class="n">q4_deg</span><span class="p">):</span>
+                <span class="n">q1</span><span class="p">,</span> <span class="n">q4</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">q1_deg</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">q4_deg</span><span class="p">)</span>
+                <span class="n">attendu</span> <span class="o">=</span> <span class="n">stylo_methode_algebrique</span><span class="p">(</span><span class="n">q1</span><span class="p">,</span> <span class="n">q4</span><span class="p">,</span> <span class="n">GEOMETRY</span><span class="p">)</span>
+                <span class="n">obtenu</span> <span class="o">=</span> <span class="n">forward_kinematics</span><span class="p">(</span><span class="n">q1</span><span class="p">,</span> <span class="n">q4</span><span class="p">,</span> <span class="n">GEOMETRY</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">attendu</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">assertIsNone</span><span class="p">(</span><span class="n">obtenu</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">assertIsNotNone</span><span class="p">(</span><span class="n">obtenu</span><span class="p">)</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">assertLess</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">dist</span><span class="p">(</span><span class="n">attendu</span><span class="p">,</span> <span class="n">obtenu</span><span class="p">),</span> <span class="n">TOLERANCE</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><strong>Ce qu’il apporte</strong></p>
+<ul class="simple">
+<li><p>Il couvre 225 couples d’angles, sur tout le débattement des moteurs : q1 de 30° à 170° et q4 de 10°
+à 150°. Le test du cours en couvre 16.</p></li>
+<li><p>Sa tolérance est de 10<sup>-9</sup> m. Elle peut être très faible, car les deux calculs sont exacts :
+seuls les arrondis de l’ordinateur les séparent.</p></li>
+<li><p>Il s’exécute en moins d’une seconde, sans simulation.</p></li>
+</ul>
+</section>
+<section id="les-tests-detectent-ils-les-erreurs">
+<h2>Les tests détectent-ils les erreurs ?<a class="headerlink" href="#les-tests-detectent-ils-les-erreurs" title="Lien vers cette rubrique"></a></h2>
+<p>Un test qui passe toujours ne sert à rien. Nous avons donc introduit des erreurs volontaires dans le
+code Python, une par une, puis relancé les tests.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Erreur introduite</p></th>
+<th class="head"><p>Tests du cours</p></th>
+<th class="head"><p>Notre test</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Direct : décalage du stylo oublié</p></td>
+<td><p>Détectée</p></td>
+<td><p>Détectée</p></td>
+</tr>
+<tr class="row-odd"><td><p>Direct : mauvaise solution choisie pour A3</p></td>
+<td><p>Détectée</p></td>
+<td><p>Détectée</p></td>
+</tr>
+<tr class="row-even"><td><p>Inverse : mauvaise solution choisie pour A4</p></td>
+<td><p>Détectée</p></td>
+<td><p><strong>Non détectée</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Inverse : erreur de signe sur l’angle <span class="math notranslate nohighlight">\(\beta\)</span></p></td>
+<td><p>Détectée</p></td>
+<td><p><strong>Non détectée</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Cas impossibles non gérés</p></td>
+<td><p>Détectée</p></td>
+<td><p>Détectée</p></td>
+</tr>
+</tbody>
+</table>
+<p>Chaque erreur est détectée par au moins une série de tests. Notre test ne voit pas celles du modèle
+inverse, ce qui est normal : il ne vérifie que le modèle direct.</p>
+<p>Nous avons aussi remplacé <code class="docutils literal notranslate"><span class="pre">l1=0.080</span></code> par <code class="docutils literal notranslate"><span class="pre">l1=0.085</span></code> dans notre test : <strong>il passe toujours</strong>. Les
+deux méthodes reçoivent la même longueur fausse, donc elles restent d’accord.</p>
+</section>
+<section id="tests-automatiques">
+<h2>Tests automatiques<a class="headerlink" href="#tests-automatiques" title="Lien vers cette rubrique"></a></h2>
+<p>Le fichier <code class="docutils literal notranslate"><span class="pre">.github/workflows/ci.yml</span></code> demande à GitHub de lancer les tests <strong>à chaque push et à
+chaque pull request</strong>. GitHub :</p>
+<ol class="arabic simple">
+<li><p>démarre une machine neuve ;</p></li>
+<li><p>installe ROS 2 et MuJoCo, puis compile le projet ;</p></li>
+<li><p>lance les tests C++ et Python avec <code class="docutils literal notranslate"><span class="pre">colcon</span> <span class="pre">test</span></code> ;</p></li>
+<li><p>affiche le résultat, vert ou rouge, sur la pull request.</p></li>
+</ol>
+<p>Un nouveau fichier de test doit être déclaré dans <code class="docutils literal notranslate"><span class="pre">CMakeLists.txt</span></code>, sinon GitHub ne le lance pas :</p>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">ament_add_pytest_test</span><span class="p">(</span><span class="s">test_methode_algebrique_py</span><span class="w"> </span><span class="s">test/test_methode_algebrique.py</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="limites">
+<h2>Limites<a class="headerlink" href="#limites" title="Lien vers cette rubrique"></a></h2>
+<ul class="simple">
+<li><p><strong>Rien n’a été vérifié sur le robot réel.</strong> Les jeux, les frottements et le comportement réel des
+moteurs ne sont pas testés.</p></li>
+<li><p><strong>Les longueurs sont supposées justes.</strong> La simulation et nos modèles utilisent la même géométrie.
+Seule la comparaison à la CAO, avec une tolérance de 1 mm, peut révéler une longueur fausse.</p></li>
+<li><p><strong>Les limites des moteurs ne sont testées qu’en C++.</strong> La version Python ne les vérifie pas.</p></li>
+<li><p><strong>Les trajectoires ne sont pas testées.</strong> Nous vérifions des points isolés, pas un dessin complet.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
+        <a href="../Equations_geometriques/index.html" class="btn btn-neutral float-left" title="Modèles géométriques" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Yohann Holler.</p>
+  </div>
+
+  Compilé avec <a href="https://www.sphinx-doc.org/">Sphinx</a> en utilisant un
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">thème</a>
+    fourni par <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

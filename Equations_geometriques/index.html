@@ -28,6 +28,7 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Recherche" href="../search.html" />
+    <link rel="next" title="Tests" href="../Tests/index.html" />
     <link rel="prev" title="Exercice 6 — Supprimer une protection" href="../c03_gtest_reponses/ex06_supprimer_une_protection.html" /> 
 </head>
 
@@ -75,6 +76,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#limites">Limites</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="../Tests/index.html">Tests</a></li>
 </ul>
 
         </div>
@@ -173,15 +175,34 @@ solutions sont :</p>
 <p>Les cercles ne se croisent pas si <span class="math notranslate nohighlight">\(d &gt; r_1 + r_2\)</span> (trop éloignés) ou si
 <span class="math notranslate nohighlight">\(d &lt; |r_1 - r_2|\)</span> (l’un est dans l’autre). Le mécanisme ne peut alors pas se fermer, et la
 fonction renvoie <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">Croisement de deux cercles, dans kinematics.py</span><a class="headerlink" href="#id2" title="Lien vers ce code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">circle_intersection</span><span class="p">(</span><span class="n">c1</span><span class="p">,</span> <span class="n">r1</span><span class="p">,</span> <span class="n">c2</span><span class="p">,</span> <span class="n">r2</span><span class="p">,</span> <span class="n">left</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Intersection de deux cercles, à gauche (ou à droite) du vecteur c1 -&gt; c2."""</span>
+    <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span> <span class="o">=</span> <span class="n">c2</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">c1</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">c2</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">c1</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">d</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">)</span>
+    <span class="c1"># Cas où les cercles ne se coupent pas</span>
+    <span class="c1"># Si la distance entre les centres est nulle ou trop grande/petite, pas d'intersection</span>
+    <span class="k">if</span> <span class="n">d</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">d</span> <span class="o">&gt;</span> <span class="n">r1</span> <span class="o">+</span> <span class="n">r2</span> <span class="ow">or</span> <span class="n">d</span> <span class="o">&lt;</span> <span class="nb">abs</span><span class="p">(</span><span class="n">r1</span> <span class="o">-</span> <span class="n">r2</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">ex</span><span class="p">,</span> <span class="n">ey</span> <span class="o">=</span> <span class="n">dx</span> <span class="o">/</span> <span class="n">d</span><span class="p">,</span> <span class="n">dy</span> <span class="o">/</span> <span class="n">d</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="n">r1</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">r2</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">d</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">d</span><span class="p">)</span>
+    <span class="n">h</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">r1</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">a</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="k">if</span> <span class="n">left</span> <span class="k">else</span> <span class="o">-</span><span class="mf">1.0</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">c1</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">a</span> <span class="o">*</span> <span class="n">ex</span> <span class="o">-</span> <span class="n">s</span> <span class="o">*</span> <span class="n">h</span> <span class="o">*</span> <span class="n">ey</span><span class="p">,</span>
+            <span class="n">c1</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">a</span> <span class="o">*</span> <span class="n">ey</span> <span class="o">+</span> <span class="n">s</span> <span class="o">*</span> <span class="n">h</span> <span class="o">*</span> <span class="n">ex</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
 </section>
 <section id="modele-direct">
 <h2>Modèle direct<a class="headerlink" href="#modele-direct" title="Lien vers cette rubrique"></a></h2>
 <p><strong>On connaît</strong> <span class="math notranslate nohighlight">\(q_1\)</span> et <span class="math notranslate nohighlight">\(q_4\)</span>. <strong>On cherche</strong> la position <span class="math notranslate nohighlight">\(P\)</span> du stylo.</p>
-<figure class="align-center" id="id2">
+<figure class="align-center" id="id3">
 <a class="reference internal image-reference" href="../_images/intersection_cercles.svg"><img alt="A3 au croisement du cercle de centre A2 et du cercle de centre A4" src="../_images/intersection_cercles.svg" style="width: 90%;" />
 </a>
 <figcaption>
-<p><span class="caption-text">Le mécanisme à l’échelle pour q1 = 110° et q4 = 40°. A3 est au croisement des deux cercles.</span><a class="headerlink" href="#id2" title="Lien vers cette image"></a></p>
+<p><span class="caption-text">Le mécanisme à l’échelle pour q1 = 110° et q4 = 40°. A3 est au croisement des deux cercles.</span><a class="headerlink" href="#id3" title="Lien vers cette image"></a></p>
 </figcaption>
 </figure>
 <section id="etape-1-placer-les-bouts-des-bras">
@@ -328,6 +349,7 @@ inverse le fait (voir <a class="reference internal" href="../c03_gtest_reponses/
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Pied de page">
         <a href="../c03_gtest_reponses/ex06_supprimer_une_protection.html" class="btn btn-neutral float-left" title="Exercice 6 — Supprimer une protection" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Précédent</a>
+        <a href="../Tests/index.html" class="btn btn-neutral float-right" title="Tests" accesskey="n" rel="next">Suivant <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
