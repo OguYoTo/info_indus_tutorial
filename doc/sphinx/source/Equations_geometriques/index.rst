@@ -75,7 +75,7 @@ Les cercles ne se croisent pas si :math:`d > r_1 + r_2` (trop éloignés) ou si
 :math:`d < |r_1 - r_2|` (l'un est dans l'autre). Le mécanisme ne peut alors pas se fermer, et la
 fonction renvoie ``None``.
 
-.. literalinclude:: ../../../mujoco/five_bars_ws/src/five_bars_kinematics/five_bars_kinematics/kinematics.py
+.. literalinclude:: ../../../../mujoco/five_bars_ws/src/five_bars_kinematics/five_bars_kinematics/kinematics.py
    :language: python
    :pyobject: circle_intersection
    :caption: Croisement de deux cercles, dans kinematics.py

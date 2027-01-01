@@ -144,7 +144,7 @@ Le code trouve le point A3 en croisant deux cercles. Notre test refait le calcul
 second degré, écrite au départ sous MATLAB (voir :ref:`modeles_geometriques`). Les deux méthodes
 doivent donner la même position du stylo.
 
-.. literalinclude:: ../../../mujoco/five_bars_ws/src/five_bars_kinematics/test/test_methode_algebrique.py
+.. literalinclude:: ../../../../mujoco/five_bars_ws/src/five_bars_kinematics/test/test_methode_algebrique.py
    :language: python
    :pyobject: TestMethodeAlgebrique.test_meme_position_du_stylo
    :dedent:
