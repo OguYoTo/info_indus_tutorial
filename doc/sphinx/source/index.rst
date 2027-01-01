@@ -74,3 +74,4 @@ Comment on vérifie le code
    c03_gtest_reponses/index
    Equations_geometriques/index
    Tests/index
+   Visualisation_5_barres/index
